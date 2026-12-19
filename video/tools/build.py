@@ -227,9 +227,9 @@ def build_scenes(words):
     js.append(f'    tl.to(["#fi-head",' + ",".join(f'"#fi-{k}"' for k in range(5)) +
               f'], {{opacity:0, x:-40, duration:0.25, stagger:0.03, ease:"power3.in"}}, {out - 0.12});')
     css = """
-    #root .head { left:120px; width:768px; top:300px; padding:14px 22px; background: rgba(12,20,14,.72); border-radius:16px;
-      color:#fff; font-size:40px; line-height:1; letter-spacing:-.01em; }
-    #root .head span { display:block; margin-top:6px; font-size:28px; letter-spacing:.12em; color: var(--gold); font-weight:800; }
+    #root .head { left:120px; top:818px; padding:8px 16px; background: rgba(12,20,14,.78); border-radius:10px;
+      color:#fff; font-size:30px; line-height:1; letter-spacing:.06em; }
+    #root .head span { color: var(--gold); font-weight:800; }
     #root .list { left:120px; width:660px; top:880px; display:flex; flex-wrap:wrap; gap:10px; }
     #root .item { position:relative; height:52px; display:flex; align-items:center; gap:16px; padding:0 26px 0 12px;
       background: rgba(247,237,216,.94); color: var(--green); font-size:30px; border-radius:12px;
@@ -348,7 +348,7 @@ def build_scenes(words):
     tl.to("#br-step", {{opacity:0, y:-20, duration:0.2, ease:"power2.in"}}, {round(dur - 0.25, 3)});
 """
     css = """
-    #root .step { left:120px; width:660px; top:420px; padding:24px 30px; background: rgba(247,237,216,.95);
+    #root .step { left:120px; width:660px; top:480px; padding:24px 30px; background: rgba(247,237,216,.95);
       border-radius:22px; box-shadow:0 14px 34px rgba(0,0,0,.3); }
     #root .step .k { color: var(--red); font-size:30px; letter-spacing:.16em; font-weight:800; margin-bottom:8px; }
     #root .step .t { color: var(--green); font-size:52px; line-height:1.02; letter-spacing:-.01em; }
@@ -360,19 +360,17 @@ def build_scenes(words):
     dur = round(e1 - e0, 3)
     body = """
     <div id="en-scrim" class="escrim"></div>
-    <div id="en-k" class="card ek">JOM KE BANGLO 289!</div>
-    <div id="en-t1" class="card et1">PESTA IKAN SEGAR</div>
-    <div id="en-t2" class="card et2">SUNGAI PAHANG</div>
+    <div id="en-k" class="card ek">JOM KE BANGLO289!</div>
+    <img id="en-logo" class="elogo" src="assets/brand/pesta-ikan-segar.png" alt="Pesta Ikan Segar Sungai Pahang">
     <div id="en-date" class="card edate"><div class="d">25 &ndash; 27</div><div class="m">DISEMBER 2026</div></div>
-    <div id="en-loc" class="card eloc"><span class="pin"></span><div><b>Banglo289</b><br>Jalan Raja Chulan, KL</div></div>
+    <div id="en-loc" class="card eloc"><img class="blogo" src="assets/brand/banglo289.png" alt="Banglo289"><div><span class="pin"></span> Jalan Raja Chulan,<br>Kuala Lumpur</div></div>
     <div id="en-line" class="card eline"><span class="a">Belanja RM100</span><span class="b">peluang menang MOTOR!</span></div>
     <div id="en-tc" class="card etc">*Tertakluk kepada terma &amp; syarat</div>
 """
     js = """
     tl.fromTo("#en-scrim", {opacity:0}, {opacity:1, duration:0.5, ease:"power2.inOut"}, 0.2);
     tl.fromTo("#en-k", {opacity:0, y:20}, {opacity:1, y:0, duration:0.4, ease:"expo.out"}, 0.6);
-    tl.fromTo("#en-t1", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.4);
-    tl.fromTo("#en-t2", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.55);
+    tl.fromTo("#en-logo", {opacity:0, scale:1.35, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.5, ease:"expo.out"}, 1.4);
     tl.fromTo("#en-date", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.7)"}, 2.0);
     tl.fromTo("#en-loc", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.4);
     tl.fromTo("#en-line", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.8);
@@ -380,26 +378,46 @@ def build_scenes(words):
 """
     css = """
     #root .escrim { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 38%, rgba(16,30,20,.55) 0%, rgba(10,16,12,.86) 70%); opacity:0; }
-    #root .ek { left:120px; width:768px; top:330px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
+    #root .elogo { position:absolute; left:214px; top:350px; width:580px; height:auto; filter: drop-shadow(0 14px 30px rgba(0,0,0,.5)); }
+    #root .ek { left:120px; width:768px; top:300px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
     #root .et1 { left:120px; width:768px; top:392px; text-align:center; color:#fff; font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--red), 0 14px 30px rgba(0,0,0,.5); }
     #root .et2 { left:120px; width:768px; top:492px; text-align:center; color: var(--cream); font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--green-2), 0 14px 30px rgba(0,0,0,.5); }
-    #root .edate { left:254px; width:500px; top:610px; text-align:center; background: var(--red); color:#fff;
+    #root .edate { left:254px; width:500px; top:722px; text-align:center; background: var(--red); color:#fff;
       border-radius:22px; padding:14px 10px 16px; border:4px solid var(--gold); box-shadow:0 14px 34px rgba(0,0,0,.4); }
     #root .edate .d { font-size:84px; line-height:1; letter-spacing:-.01em; }
     #root .edate .m { font-size:34px; letter-spacing:.14em; color: var(--gold); margin-top:4px; }
-    #root .eloc { left:160px; width:580px; top:842px; display:flex; align-items:center; justify-content:center; gap:16px;
-      color:#fff; font-size:34px; line-height:1.15; font-weight:800; text-align:left; }
-    #root .eloc b { font-weight:900; color: var(--cream); font-size:40px; }
-    #root .eloc .pin { width:34px; height:34px; flex:none; background: var(--gold); border-radius:50% 50% 50% 0; transform: rotate(-45deg);
-      box-shadow: inset 0 0 0 9px var(--gold), inset 0 0 0 20px var(--ink); }
-    #root .eline { left:120px; width:660px; top:972px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    #root .eloc { left:120px; width:660px; top:900px; display:flex; align-items:center; justify-content:center; gap:18px;
+      color:#fff; font-size:32px; line-height:1.15; font-weight:800; text-align:left; }
+    #root .eloc .blogo { width:170px; height:auto; flex:none; filter: drop-shadow(0 6px 14px rgba(0,0,0,.5)); }
+    #root .eloc .pin { display:inline-block; width:22px; height:22px; background: var(--gold); border-radius:50% 50% 50% 0; transform: rotate(-45deg);
+      box-shadow: inset 0 0 0 6px var(--gold), inset 0 0 0 12px var(--ink); margin-right:4px; }
+    #root .eline { left:120px; width:660px; top:1040px; display:flex; flex-direction:column; align-items:center; gap:10px; }
     #root .eline .a { background: var(--gold); color: var(--ink); font-size:46px; padding:8px 22px; border-radius:12px; }
     #root .eline .b { color:#fff; font-size:40px; text-align:center; }
-    #root .etc { left:120px; width:660px; top:1150px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
+    #root .etc { left:120px; width:660px; top:1196px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
 """
     files["end"] = (e0, dur, scene("end", body, css, js, dur))
+
+    # ---- BRAND STICKERS (persistent corners, intro -> end card) ----
+    b_st = S["intro1"]["start"]
+    b_dur = round(S["end"]["start"] + 0.4 - b_st, 3)
+    body = """
+    <img id="br-pesta" class="stk" src="assets/brand/pesta-ikan-segar.png" alt="Pesta Ikan Segar Sungai Pahang">
+    <img id="br-banglo" class="stk" src="assets/brand/banglo289.png" alt="Banglo289">
+"""
+    js = f"""
+    tl.fromTo("#br-pesta", {{opacity:0, scale:0.6, rotation:-8}}, {{opacity:1, scale:1, rotation:-3, duration:0.5, ease:"back.out(1.6)"}}, 0.25);
+    tl.fromTo("#br-banglo", {{opacity:0, scale:0.6, rotation:8}}, {{opacity:1, scale:1, rotation:2, duration:0.5, ease:"back.out(1.6)"}}, 0.4);
+    tl.to(["#br-pesta", "#br-banglo"], {{opacity:0, scale:0.85, duration:0.3, ease:"power2.in"}}, {round(b_dur - 0.35, 3)});
+"""
+    css = """
+    #root .stk { position:absolute; height:auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); opacity:0; }
+    #root #br-pesta { left:120px; top:292px; width:180px; transform-origin: 0% 0%; }
+    #root #br-banglo { left:743px; top:290px; width:145px; transform-origin: 100% 0%; }
+"""
+    files["brand"] = (b_st, b_dur, scene("brand", body, css, js, b_dur))
 
     # ---- CAPTIONS ----
     groups = group_words(words)
@@ -524,7 +542,7 @@ def build_root(files, sfx):
         tl.append(f'    tl.set("#flash", {{opacity:0.45}}, {ft});')
         tl.append(f'    tl.to("#flash", {{opacity:0, duration:0.22, ease:"power2.out"}}, {ft});')
     hosts = []
-    for name in ["hook", "intro", "fish", "dish", "draw", "cash", "broll", "end"]:
+    for name in ["hook", "intro", "fish", "dish", "draw", "cash", "broll", "end", "brand"]:
         st, dur, _ = files[name]
         hosts.append(f'      <div id="{name}" data-composition-id="{name}" data-composition-src="compositions/{name}.html" '
                      f'data-start="{st}" data-duration="{dur}" data-track-index="1" data-track-kind="graphics" '
