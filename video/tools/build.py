@@ -193,25 +193,17 @@ def build_scenes(words):
     # ---- INTRO chip + prize tag ----
     i0, i1 = sec_span("intro")
     dur = round(i1 - i0, 3)
-    t_chip = 0.35
     t_prize = round(at("intro2", 8.84) - i0, 3)   # "ini untuk pemenang"
     body = """
-    <div id="in-chip" class="card chip"><span class="dot"></span>BANGLO 289</div>
     <div id="in-prize" class="card prize"><div class="lbl">HADIAH UTAMA</div><div class="val">MOTOR!</div></div>
 """
     css = """
-    #root .chip { left:120px; top:340px; background: rgba(15,22,16,.78); color: var(--cream); font-size:30px;
-      letter-spacing:.12em; padding:14px 24px 14px 20px; border-radius:999px; display:flex; align-items:center; gap:14px;
-      border:2px solid rgba(247,237,216,.35); }
-    #root .chip .dot { width:14px; height:14px; border-radius:50%; background: var(--gold); display:inline-block; }
     #root .prize { left:150px; top:900px; background: var(--gold); color: var(--ink); padding:16px 28px 18px;
       border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,.35); transform-origin: 0% 100%; }
     #root .prize .lbl { font-size:30px; letter-spacing:.16em; font-weight:800; }
     #root .prize .val { font-size:74px; line-height:1; color: var(--red); letter-spacing:-.01em; }
 """
     js = f"""
-    tl.fromTo("#in-chip", {{opacity:0, x:-40}}, {{opacity:1, x:0, duration:0.45, ease:"expo.out"}}, {t_chip});
-    tl.to("#in-chip", {{opacity:0, duration:0.25, ease:"power2.in"}}, {round(dur - 0.3, 3)});
     tl.fromTo("#in-prize", {{opacity:0, scale:0.3, rotation:-12}}, {{opacity:1, scale:1, rotation:-5, duration:0.5, ease:"back.out(1.7)"}}, {t_prize});
     tl.to("#in-prize", {{opacity:0, scale:0.85, duration:0.2, ease:"power2.in"}}, {round(at('intro3', 11.70) - i0 - 0.25, 3)});
 """
