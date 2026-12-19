@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; 
+        --cream: #F7EDD8;
+        --green: #1E4A2C;
+        --green-2: #2F6B3F;
+        --red: #C62D2F;
+        --gold: #F2B84B;
+        --ink: #101510;
+ }
+    #root * { box-sizing: border-box; }
+    #root .card { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; }
+
+    #root .dchip { height:66px; padding:0 24px; display:flex; align-items:center; background: var(--green);
+      color: var(--cream); font-size:30px; letter-spacing:.04em; border-radius:999px; border:3px solid var(--gold);
+      box-shadow: 0 8px 22px rgba(0,0,0,.3); }
+    #root .flash { position:absolute; inset:0; background:#FFF6E2; opacity:0; }
+    #root .hero { left:120px; width:768px; top:790px; text-align:left; color:#fff; transform-origin: 30% 50%; }
+    #root .hero .k { display:inline-block; background: var(--red); color:#fff; font-size:28px; letter-spacing:.14em;
+      padding:8px 16px; border-radius:8px; margin-bottom:10px; font-weight:800; }
+    #root .hero .t1 { font-size:104px; line-height:.95; letter-spacing:-.02em; color: var(--gold);
+      text-shadow: 0 6px 0 var(--green), 0 16px 32px rgba(0,0,0,.5); }
+    #root .hero .t2 { font-size:150px; line-height:.92; letter-spacing:-.03em;
+      text-shadow: 0 7px 0 var(--red), 0 16px 32px rgba(0,0,0,.5); }
+
+  </style>
+  <div id="root" data-composition-id="dish" data-width="1080" data-height="1920" data-duration="13.3">
+    <div id="di-0" class="card dchip" style="left:120px; top:760px">GORENG-GORENG</div>
+    <div id="di-1" class="card dchip" style="left:120px; top:840px">BAKAR-BAKAR</div>
+    <div id="di-2" class="card dchip" style="left:120px; top:920px">MASAK LEMAK</div>
+    <div id="di-3" class="card dchip" style="left:120px; top:1000px">ASAM REBUS</div>
+    <div id="di-flash" class="flash"></div>
+    <div id="di-hero" class="card hero"><div class="k">MENU WAJIB CUBA</div><div class="t1">IKAN KERAI</div><div class="t2">GORENG</div></div>
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#di-0", {opacity:0, y:30, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.8)"}, 5.16);
+    tl.fromTo("#di-1", {opacity:0, y:30, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.8)"}, 5.96);
+    tl.fromTo("#di-2", {opacity:0, y:30, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.8)"}, 6.82);
+    tl.fromTo("#di-3", {opacity:0, y:30, scale:0.7}, {opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.8)"}, 8.04);
+    tl.to(["#di-0","#di-1","#di-2","#di-3"], {opacity:0, y:-20, duration:0.2, stagger:0.03, ease:"power3.in"}, 8.84);
+    tl.fromTo("#di-flash", {opacity:0}, {opacity:0.55, duration:0.05, ease:"none"}, 11.7);
+    tl.to("#di-flash", {opacity:0, duration:0.3, ease:"power2.out"}, 11.75);
+    tl.fromTo("#di-hero", {opacity:0, scale:1.9}, {opacity:1, scale:1, duration:0.42, ease:"expo.out"}, 11.7);
+    tl.to("#di-hero", {opacity:0, filter:"blur(10px)", duration:0.18, ease:"power2.in"}, 13.1);
+    window.__timelines["dish"] = tl;
+    })();
+  </script>
+</template>

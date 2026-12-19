@@ -1,0 +1,50 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; 
+        --cream: #F7EDD8;
+        --green: #1E4A2C;
+        --green-2: #2F6B3F;
+        --red: #C62D2F;
+        --gold: #F2B84B;
+        --ink: #101510;
+ }
+    #root * { box-sizing: border-box; }
+    #root .card { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; }
+
+    #root .escrim { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 38%, rgba(16,30,20,.55) 0%, rgba(10,16,12,.86) 70%); opacity:0; }
+    #root .ek { left:120px; width:768px; top:470px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
+    #root .et1 { left:120px; width:768px; top:540px; text-align:center; color:#fff; font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
+      text-shadow: 0 6px 0 var(--red), 0 14px 30px rgba(0,0,0,.5); }
+    #root .et2 { left:120px; width:768px; top:645px; text-align:center; color: var(--cream); font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
+      text-shadow: 0 6px 0 var(--green-2), 0 14px 30px rgba(0,0,0,.5); }
+    #root .eline { left:120px; width:660px; top:780px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    #root .eline .a { background: var(--gold); color: var(--ink); font-size:46px; padding:8px 22px; border-radius:12px; }
+    #root .eline .b { color:#fff; font-size:40px; text-align:center; }
+    #root .etc { left:120px; width:660px; top:960px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
+
+  </style>
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920" data-duration="6.6">
+
+    <div id="en-scrim" class="escrim"></div>
+    <div id="en-k" class="card ek">JOM KE BANGLO 289!</div>
+    <div id="en-t1" class="card et1">PESTA IKAN SEGAR</div>
+    <div id="en-t2" class="card et2">SUNGAI PAHANG</div>
+    <div id="en-line" class="card eline"><span class="a">Belanja RM100</span><span class="b">peluang menang MOTOR</span></div>
+    <div id="en-tc" class="card etc">*Tertakluk kepada terma &amp; syarat</div>
+
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo("#en-scrim", {opacity:0}, {opacity:1, duration:0.5, ease:"power2.inOut"}, 0.2);
+    tl.fromTo("#en-k", {opacity:0, y:20}, {opacity:1, y:0, duration:0.4, ease:"expo.out"}, 0.6);
+    tl.fromTo("#en-t1", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.4);
+    tl.fromTo("#en-t2", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.55);
+    tl.fromTo("#en-line", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.1);
+    tl.fromTo("#en-tc", {opacity:0}, {opacity:0.85, duration:0.4, ease:"power2.out"}, 2.5);
+
+    window.__timelines["end"] = tl;
+    })();
+  </script>
+</template>

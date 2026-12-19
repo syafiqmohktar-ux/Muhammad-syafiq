@@ -1,0 +1,7 @@
+node_modules/
+proj/assets/clips/
+proj/snapshots/
+proj/renders/
+proj/.hyperframes/
+proj/.media/
+proj/grade-compare.png

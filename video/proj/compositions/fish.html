@@ -1,0 +1,49 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; 
+        --cream: #F7EDD8;
+        --green: #1E4A2C;
+        --green-2: #2F6B3F;
+        --red: #C62D2F;
+        --gold: #F2B84B;
+        --ink: #101510;
+ }
+    #root * { box-sizing: border-box; }
+    #root .card { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; }
+
+    #root .panel { position:absolute; left:96px; top:700px; width:400px; height:450px; border-radius:26px;
+      background: rgba(12,20,14,.62); transform-origin: 50% 0%; }
+    #root .head { left:120px; top:720px; color:#fff; font-size:54px; line-height:.98; letter-spacing:-.01em;
+      text-shadow: 0 5px 0 var(--green), 0 12px 26px rgba(0,0,0,.45); }
+    #root .head span { font-size:28px; letter-spacing:.12em; color: var(--gold); font-weight:800; }
+    #root .item { left:120px; height:52px; display:flex; align-items:center; gap:16px; padding:0 26px 0 12px;
+      background: rgba(247,237,216,.94); color: var(--green); font-size:30px; border-radius:12px;
+      box-shadow: 0 8px 22px rgba(0,0,0,.28); }
+    #root .item .n { background: var(--green); color: var(--gold); font-size:28px; padding:8px 10px; border-radius:9px; }
+
+  </style>
+  <div id="root" data-composition-id="fish" data-width="1080" data-height="1920" data-duration="12.55">
+    <div id="fi-panel" class="panel"></div>
+    <div id="fi-head" class="card head">IKAN SEGAR<br><span>DARI SUNGAI PAHANG</span></div>
+    <div id="fi-0" class="card item" style="top:850px"><span class="n">01</span>Ikan Baung</div>
+    <div id="fi-1" class="card item" style="top:910px"><span class="n">02</span>Ikan Jelawat</div>
+    <div id="fi-2" class="card item" style="top:970px"><span class="n">03</span>Ikan Lampam</div>
+    <div id="fi-3" class="card item" style="top:1030px"><span class="n">04</span>Ikan Tengalan</div>
+    <div id="fi-4" class="card item" style="top:1090px"><span class="n">05</span>Patin Buah</div>
+  </div>
+  <script>
+    (() => {
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#fi-panel", {opacity:0, scaleY:0.6}, {opacity:1, scaleY:1, duration:0.45, ease:"expo.out"}, 3.56);
+    tl.fromTo("#fi-head", {opacity:0, x:-60}, {opacity:1, x:0, duration:0.5, ease:"expo.out"}, 3.56);
+    tl.fromTo("#fi-0", {opacity:0, x:-50, scale:0.9}, {opacity:1, x:0, scale:1, duration:0.4, ease:"back.out(1.5)"}, 7.87);
+    tl.fromTo("#fi-1", {opacity:0, x:-50, scale:0.9}, {opacity:1, x:0, scale:1, duration:0.4, ease:"back.out(1.5)"}, 8.79);
+    tl.fromTo("#fi-2", {opacity:0, x:-50, scale:0.9}, {opacity:1, x:0, scale:1, duration:0.4, ease:"back.out(1.5)"}, 9.85);
+    tl.fromTo("#fi-3", {opacity:0, x:-50, scale:0.9}, {opacity:1, x:0, scale:1, duration:0.4, ease:"back.out(1.5)"}, 11.17);
+    tl.fromTo("#fi-4", {opacity:0, x:-50, scale:0.9}, {opacity:1, x:0, scale:1, duration:0.4, ease:"back.out(1.5)"}, 11.77);
+    tl.to("#fi-panel", {opacity:0, duration:0.3, ease:"power2.in"}, 12.2);
+    tl.to(["#fi-head","#fi-0","#fi-1","#fi-2","#fi-3","#fi-4"], {opacity:0, x:-40, duration:0.25, stagger:0.03, ease:"power3.in"}, 12.08);
+    window.__timelines["fish"] = tl;
+    })();
+  </script>
+</template>
