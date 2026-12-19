@@ -11,24 +11,27 @@
     #root * { box-sizing: border-box; }
     #root .card { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; }
 
+    #root .dlist { left:120px; width:660px; top:880px; display:flex; flex-wrap:wrap; gap:12px; }
     #root .dchip { height:66px; padding:0 24px; display:flex; align-items:center; background: var(--green);
       color: var(--cream); font-size:30px; letter-spacing:.04em; border-radius:999px; border:3px solid var(--gold);
       box-shadow: 0 8px 22px rgba(0,0,0,.3); }
     #root .flash { position:absolute; inset:0; background:#FFF6E2; opacity:0; }
-    #root .hero { left:120px; width:768px; top:790px; text-align:left; color:#fff; transform-origin: 30% 50%; }
-    #root .hero .k { display:inline-block; background: var(--red); color:#fff; font-size:28px; letter-spacing:.14em;
+    #root .hero { left:120px; width:660px; top:850px; text-align:left; color:#fff; transform-origin: 30% 50%; }
+    #root .hero .k { display:table; background: var(--red); color:#fff; font-size:28px; letter-spacing:.14em;
       padding:8px 16px; border-radius:8px; margin-bottom:10px; font-weight:800; }
-    #root .hero .t1 { font-size:104px; line-height:.95; letter-spacing:-.02em; color: var(--gold);
+    #root .hero .t1 { font-size:66px; line-height:.95; display:inline; letter-spacing:-.02em; color: var(--gold);
       text-shadow: 0 6px 0 var(--green), 0 16px 32px rgba(0,0,0,.5); }
-    #root .hero .t2 { font-size:150px; line-height:.92; letter-spacing:-.03em;
+    #root .hero .t2 { font-size:110px; line-height:.92; letter-spacing:-.03em;
       text-shadow: 0 7px 0 var(--red), 0 16px 32px rgba(0,0,0,.5); }
 
   </style>
   <div id="root" data-composition-id="dish" data-width="1080" data-height="1920" data-duration="13.3">
-    <div id="di-0" class="card dchip" style="left:120px; top:760px">GORENG-GORENG</div>
-    <div id="di-1" class="card dchip" style="left:120px; top:840px">BAKAR-BAKAR</div>
-    <div id="di-2" class="card dchip" style="left:120px; top:920px">MASAK LEMAK</div>
-    <div id="di-3" class="card dchip" style="left:120px; top:1000px">ASAM REBUS</div>
+    <div id="di-list" class="card dlist">
+      <div id="di-0" class="dchip">GORENG-GORENG</div>
+      <div id="di-1" class="dchip">BAKAR-BAKAR</div>
+      <div id="di-2" class="dchip">MASAK LEMAK</div>
+      <div id="di-3" class="dchip">ASAM REBUS</div>
+    </div>
     <div id="di-flash" class="flash"></div>
     <div id="di-hero" class="card hero"><div class="k">MENU WAJIB CUBA</div><div class="t1">IKAN KERAI</div><div class="t2">GORENG</div></div>
   </div>

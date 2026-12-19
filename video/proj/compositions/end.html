@@ -12,24 +12,35 @@
     #root .card { position: absolute; font-family: 'Montserrat', sans-serif; font-weight: 900; }
 
     #root .escrim { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 38%, rgba(16,30,20,.55) 0%, rgba(10,16,12,.86) 70%); opacity:0; }
-    #root .ek { left:120px; width:768px; top:470px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
-    #root .et1 { left:120px; width:768px; top:540px; text-align:center; color:#fff; font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
+    #root .ek { left:120px; width:768px; top:330px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
+    #root .et1 { left:120px; width:768px; top:392px; text-align:center; color:#fff; font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--red), 0 14px 30px rgba(0,0,0,.5); }
-    #root .et2 { left:120px; width:768px; top:645px; text-align:center; color: var(--cream); font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
+    #root .et2 { left:120px; width:768px; top:492px; text-align:center; color: var(--cream); font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--green-2), 0 14px 30px rgba(0,0,0,.5); }
-    #root .eline { left:120px; width:660px; top:780px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    #root .edate { left:254px; width:500px; top:610px; text-align:center; background: var(--red); color:#fff;
+      border-radius:22px; padding:14px 10px 16px; border:4px solid var(--gold); box-shadow:0 14px 34px rgba(0,0,0,.4); }
+    #root .edate .d { font-size:84px; line-height:1; letter-spacing:-.01em; }
+    #root .edate .m { font-size:34px; letter-spacing:.14em; color: var(--gold); margin-top:4px; }
+    #root .eloc { left:160px; width:580px; top:842px; display:flex; align-items:center; justify-content:center; gap:16px;
+      color:#fff; font-size:34px; line-height:1.15; font-weight:800; text-align:left; }
+    #root .eloc b { font-weight:900; color: var(--cream); font-size:40px; }
+    #root .eloc .pin { width:34px; height:34px; flex:none; background: var(--gold); border-radius:50% 50% 50% 0; transform: rotate(-45deg);
+      box-shadow: inset 0 0 0 9px var(--gold), inset 0 0 0 20px var(--ink); }
+    #root .eline { left:120px; width:660px; top:972px; display:flex; flex-direction:column; align-items:center; gap:10px; }
     #root .eline .a { background: var(--gold); color: var(--ink); font-size:46px; padding:8px 22px; border-radius:12px; }
     #root .eline .b { color:#fff; font-size:40px; text-align:center; }
-    #root .etc { left:120px; width:660px; top:960px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
+    #root .etc { left:120px; width:660px; top:1150px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
 
   </style>
-  <div id="root" data-composition-id="end" data-width="1080" data-height="1920" data-duration="6.6">
+  <div id="root" data-composition-id="end" data-width="1080" data-height="1920" data-duration="7.4">
 
     <div id="en-scrim" class="escrim"></div>
     <div id="en-k" class="card ek">JOM KE BANGLO 289!</div>
     <div id="en-t1" class="card et1">PESTA IKAN SEGAR</div>
     <div id="en-t2" class="card et2">SUNGAI PAHANG</div>
-    <div id="en-line" class="card eline"><span class="a">Belanja RM100</span><span class="b">peluang menang MOTOR</span></div>
+    <div id="en-date" class="card edate"><div class="d">25 &ndash; 27</div><div class="m">DISEMBER 2026</div></div>
+    <div id="en-loc" class="card eloc"><span class="pin"></span><div><b>Banglo289</b><br>Jalan Raja Chulan, KL</div></div>
+    <div id="en-line" class="card eline"><span class="a">Belanja RM100</span><span class="b">peluang menang MOTOR!</span></div>
     <div id="en-tc" class="card etc">*Tertakluk kepada terma &amp; syarat</div>
 
   </div>
@@ -41,8 +52,10 @@
     tl.fromTo("#en-k", {opacity:0, y:20}, {opacity:1, y:0, duration:0.4, ease:"expo.out"}, 0.6);
     tl.fromTo("#en-t1", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.4);
     tl.fromTo("#en-t2", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.55);
-    tl.fromTo("#en-line", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.1);
-    tl.fromTo("#en-tc", {opacity:0}, {opacity:0.85, duration:0.4, ease:"power2.out"}, 2.5);
+    tl.fromTo("#en-date", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.7)"}, 2.0);
+    tl.fromTo("#en-loc", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.4);
+    tl.fromTo("#en-line", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.8);
+    tl.fromTo("#en-tc", {opacity:0}, {opacity:0.85, duration:0.4, ease:"power2.out"}, 3.2);
 
     window.__timelines["end"] = tl;
     })();

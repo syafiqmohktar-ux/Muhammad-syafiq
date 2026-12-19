@@ -29,7 +29,7 @@ EDL = [
     ("coup1",  "P1148320", 3.10, 6.97,  True,  "counter", "coupon", 1.00),
     ("coup2",  "P1148321", 6.64, 8.60,  True,  "counter", "coupon", 1.14),
     ("write",  "P1148322", 1.00, 3.80,  False, "counter", "broll",  1.06),
-    ("end",    "P1148323", 3.00, 9.60,  False, "counter", "end",    1.00),
+    ("end",    "P1148323", 3.00, 10.40, False, "counter", "end",    1.00),
 ]
 
 segs = []
@@ -204,7 +204,7 @@ def build_scenes(words):
       letter-spacing:.12em; padding:14px 24px 14px 20px; border-radius:999px; display:flex; align-items:center; gap:14px;
       border:2px solid rgba(247,237,216,.35); }
     #root .chip .dot { width:14px; height:14px; border-radius:50%; background: var(--gold); display:inline-block; }
-    #root .prize { left:150px; top:930px; background: var(--gold); color: var(--ink); padding:16px 28px 18px;
+    #root .prize { left:150px; top:900px; background: var(--gold); color: var(--ink); padding:16px 28px 18px;
       border-radius:18px; box-shadow:0 12px 30px rgba(0,0,0,.35); transform-origin: 0% 100%; }
     #root .prize .lbl { font-size:30px; letter-spacing:.16em; font-weight:800; }
     #root .prize .val { font-size:74px; line-height:1; color: var(--red); letter-spacing:-.01em; }
@@ -223,24 +223,23 @@ def build_scenes(words):
     fish = [("Ikan Baung", 18.22), ("Ikan Jelawat", 19.14), ("Ikan Lampam", 20.20),
             ("Ikan Tengalan", 21.52), ("Patin Buah", 22.12)]
     t_head = round(at("fish", 13.86) - f0, 3)   # "banyak jenis ikan segar"
-    body = ['    <div id="fi-panel" class="panel"></div>', '    <div id="fi-head" class="card head">IKAN SEGAR<br><span>DARI SUNGAI PAHANG</span></div>']
-    js = [f'    tl.fromTo("#fi-panel", {{opacity:0, scaleY:0.6}}, {{opacity:1, scaleY:1, duration:0.45, ease:"expo.out"}}, {t_head});',
-          f'    tl.fromTo("#fi-head", {{opacity:0, x:-60}}, {{opacity:1, x:0, duration:0.5, ease:"expo.out"}}, {t_head});']
+    body = ['    <div id="fi-head" class="card head">IKAN SEGAR <span>DARI SUNGAI PAHANG</span></div>',
+            '    <div id="fi-list" class="card list">']
+    js = [f'    tl.fromTo("#fi-head", {{opacity:0, y:-30}}, {{opacity:1, y:0, duration:0.5, ease:"expo.out"}}, {t_head});']
     for k, (name, st) in enumerate(fish):
         tt = round(at("fish", st) - f0 - 0.05, 3)
-        body.append(f'    <div id="fi-{k}" class="card item" style="top:{850 + k*60}px"><span class="n">{k+1:02d}</span>{name}</div>')
+        body.append(f'      <div id="fi-{k}" class="item"><span class="n">{k+1:02d}</span>{name}</div>')
         js.append(f'    tl.fromTo("#fi-{k}", {{opacity:0, x:-50, scale:0.9}}, {{opacity:1, x:0, scale:1, duration:0.4, ease:"back.out(1.5)"}}, {tt});')
+    body.append('    </div>')
     out = round(dur - 0.35, 3)
-    js.append(f'    tl.to("#fi-panel", {{opacity:0, duration:0.3, ease:"power2.in"}}, {out});')
     js.append(f'    tl.to(["#fi-head",' + ",".join(f'"#fi-{k}"' for k in range(5)) +
               f'], {{opacity:0, x:-40, duration:0.25, stagger:0.03, ease:"power3.in"}}, {out - 0.12});')
     css = """
-    #root .panel { position:absolute; left:96px; top:700px; width:400px; height:450px; border-radius:26px;
-      background: rgba(12,20,14,.62); transform-origin: 50% 0%; }
-    #root .head { left:120px; top:720px; color:#fff; font-size:54px; line-height:.98; letter-spacing:-.01em;
-      text-shadow: 0 5px 0 var(--green), 0 12px 26px rgba(0,0,0,.45); }
-    #root .head span { font-size:28px; letter-spacing:.12em; color: var(--gold); font-weight:800; }
-    #root .item { left:120px; height:52px; display:flex; align-items:center; gap:16px; padding:0 26px 0 12px;
+    #root .head { left:120px; width:768px; top:300px; padding:14px 22px; background: rgba(12,20,14,.72); border-radius:16px;
+      color:#fff; font-size:40px; line-height:1; letter-spacing:-.01em; }
+    #root .head span { display:block; margin-top:6px; font-size:28px; letter-spacing:.12em; color: var(--gold); font-weight:800; }
+    #root .list { left:120px; width:660px; top:880px; display:flex; flex-wrap:wrap; gap:10px; }
+    #root .item { position:relative; height:52px; display:flex; align-items:center; gap:16px; padding:0 26px 0 12px;
       background: rgba(247,237,216,.94); color: var(--green); font-size:30px; border-radius:12px;
       box-shadow: 0 8px 22px rgba(0,0,0,.28); }
     #root .item .n { background: var(--green); color: var(--gold); font-size:28px; padding:8px 10px; border-radius:9px; }
@@ -251,13 +250,12 @@ def build_scenes(words):
     d0, d1 = sec_span("dish")
     dur = round(d1 - d0, 3)
     dishes = [("GORENG-GORENG", 6.90), ("BAKAR-BAKAR", 7.70), ("MASAK LEMAK", 8.56), ("ASAM REBUS", 9.78)]
-    body, js = [], []
+    body, js = ['    <div id="di-list" class="card dlist">'], []
     for k, (name, st) in enumerate(dishes):
         tt = round(at("dish", st) - d0 - 0.04, 3)
-        x = 120
-        y = 760 + k * 80
-        body.append(f'    <div id="di-{k}" class="card dchip" style="left:{x}px; top:{y}px">{name}</div>')
+        body.append(f'      <div id="di-{k}" class="dchip">{name}</div>')
         js.append(f'    tl.fromTo("#di-{k}", {{opacity:0, y:30, scale:0.7}}, {{opacity:1, y:0, scale:1, duration:0.35, ease:"back.out(1.8)"}}, {tt});')
+    body.append('    </div>')
     t_out = round(at("dish", 10.54) - d0, 3)   # "Tapi..."
     js.append(f'    tl.to([' + ",".join(f'"#di-{k}"' for k in range(4)) + f'], {{opacity:0, y:-20, duration:0.2, stagger:0.03, ease:"power3.in"}}, {t_out});')
     t_hero = round(at("dish", 13.40) - d0, 3)  # "ikan kerai goreng"
@@ -268,16 +266,17 @@ def build_scenes(words):
     js.append(f'    tl.fromTo("#di-hero", {{opacity:0, scale:1.9}}, {{opacity:1, scale:1, duration:0.42, ease:"expo.out"}}, {t_hero});')
     js.append(f'    tl.to("#di-hero", {{opacity:0, filter:"blur(10px)", duration:0.18, ease:"power2.in"}}, {round(dur - 0.2, 3)});')
     css = """
+    #root .dlist { left:120px; width:660px; top:880px; display:flex; flex-wrap:wrap; gap:12px; }
     #root .dchip { height:66px; padding:0 24px; display:flex; align-items:center; background: var(--green);
       color: var(--cream); font-size:30px; letter-spacing:.04em; border-radius:999px; border:3px solid var(--gold);
       box-shadow: 0 8px 22px rgba(0,0,0,.3); }
     #root .flash { position:absolute; inset:0; background:#FFF6E2; opacity:0; }
-    #root .hero { left:120px; width:768px; top:790px; text-align:left; color:#fff; transform-origin: 30% 50%; }
-    #root .hero .k { display:inline-block; background: var(--red); color:#fff; font-size:28px; letter-spacing:.14em;
+    #root .hero { left:120px; width:660px; top:850px; text-align:left; color:#fff; transform-origin: 30% 50%; }
+    #root .hero .k { display:table; background: var(--red); color:#fff; font-size:28px; letter-spacing:.14em;
       padding:8px 16px; border-radius:8px; margin-bottom:10px; font-weight:800; }
-    #root .hero .t1 { font-size:104px; line-height:.95; letter-spacing:-.02em; color: var(--gold);
+    #root .hero .t1 { font-size:66px; line-height:.95; display:inline; letter-spacing:-.02em; color: var(--gold);
       text-shadow: 0 6px 0 var(--green), 0 16px 32px rgba(0,0,0,.5); }
-    #root .hero .t2 { font-size:150px; line-height:.92; letter-spacing:-.03em;
+    #root .hero .t2 { font-size:110px; line-height:.92; letter-spacing:-.03em;
       text-shadow: 0 7px 0 var(--red), 0 16px 32px rgba(0,0,0,.5); }
 """
     files["dish"] = (d0, dur, scene("dish", "\n".join(body), css, "\n".join(js), dur))
@@ -313,13 +312,13 @@ def build_scenes(words):
       color: var(--red); font-size:56px; letter-spacing:.04em; border-radius:16px; border:4px solid #fff;
       box-shadow: 0 12px 30px rgba(0,0,0,.35); }
     #root .badge .s { color: var(--green); font-size:40px; }
-    #root .rule { left:120px; top:850px; display:flex; align-items:center; gap:18px; padding:14px 26px 14px 14px;
+    #root .rule { left:120px; top:872px; display:flex; align-items:center; gap:18px; padding:14px 26px 14px 14px;
       background: rgba(15,22,16,.82); border-radius:18px; border:2px solid rgba(242,184,75,.6); }
-    #root .rule.r2 { top:960px; }
-    #root .rule .amt { background: var(--gold); color: var(--ink); font-size:50px; padding:6px 16px; border-radius:12px; }
+    #root .rule.r2 { top:962px; }
+    #root .rule .amt { background: var(--gold); color: var(--ink); font-size:42px; padding:4px 14px; border-radius:12px; }
     #root .rule .eq { color: var(--cream); font-size:44px; }
-    #root .rule .cp { color: #fff; font-size:48px; }
-    #root .cta { left:120px; top:900px; color:#fff; font-size:88px; line-height:.95; letter-spacing:-.02em;
+    #root .rule .cp { color: #fff; font-size:40px; }
+    #root .cta { left:120px; top:880px; color:#fff; font-size:80px; line-height:.95; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--red), 0 16px 32px rgba(0,0,0,.5); transform-origin: 0% 50%; }
     #root .cta span { color: var(--gold); text-shadow: 0 6px 0 var(--green), 0 16px 32px rgba(0,0,0,.5); }
 """
@@ -337,7 +336,7 @@ def build_scenes(words):
     tl.to("#ca-x2", {{opacity:0, scale:0.85, duration:0.2, ease:"power2.in"}}, {round(dur - 0.25, 3)});
 """
     css = """
-    #root .x2 { left:540px; top:860px; display:flex; align-items:center; gap:14px; padding:14px 24px;
+    #root .x2 { left:400px; top:900px; display:flex; align-items:center; gap:14px; padding:14px 24px;
       background: var(--red); color:#fff; border-radius:20px; border:4px solid #fff; box-shadow:0 12px 30px rgba(0,0,0,.35);
       transform-origin: 50% 50%; }
     #root .x2 .n { font-size:92px; line-height:1; color: var(--gold); }
@@ -372,7 +371,9 @@ def build_scenes(words):
     <div id="en-k" class="card ek">JOM KE BANGLO 289!</div>
     <div id="en-t1" class="card et1">PESTA IKAN SEGAR</div>
     <div id="en-t2" class="card et2">SUNGAI PAHANG</div>
-    <div id="en-line" class="card eline"><span class="a">Belanja RM100</span><span class="b">peluang menang MOTOR</span></div>
+    <div id="en-date" class="card edate"><div class="d">25 &ndash; 27</div><div class="m">DISEMBER 2026</div></div>
+    <div id="en-loc" class="card eloc"><span class="pin"></span><div><b>Banglo289</b><br>Jalan Raja Chulan, KL</div></div>
+    <div id="en-line" class="card eline"><span class="a">Belanja RM100</span><span class="b">peluang menang MOTOR!</span></div>
     <div id="en-tc" class="card etc">*Tertakluk kepada terma &amp; syarat</div>
 """
     js = """
@@ -380,20 +381,31 @@ def build_scenes(words):
     tl.fromTo("#en-k", {opacity:0, y:20}, {opacity:1, y:0, duration:0.4, ease:"expo.out"}, 0.6);
     tl.fromTo("#en-t1", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.4);
     tl.fromTo("#en-t2", {opacity:0, scale:1.4, filter:"blur(8px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:0.45, ease:"expo.out"}, 1.55);
-    tl.fromTo("#en-line", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.1);
-    tl.fromTo("#en-tc", {opacity:0}, {opacity:0.85, duration:0.4, ease:"power2.out"}, 2.5);
+    tl.fromTo("#en-date", {opacity:0, scale:0.6}, {opacity:1, scale:1, duration:0.5, ease:"back.out(1.7)"}, 2.0);
+    tl.fromTo("#en-loc", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.4);
+    tl.fromTo("#en-line", {opacity:0, y:30}, {opacity:1, y:0, duration:0.45, ease:"expo.out"}, 2.8);
+    tl.fromTo("#en-tc", {opacity:0}, {opacity:0.85, duration:0.4, ease:"power2.out"}, 3.2);
 """
     css = """
     #root .escrim { position:absolute; inset:0; background: radial-gradient(120% 70% at 50% 38%, rgba(16,30,20,.55) 0%, rgba(10,16,12,.86) 70%); opacity:0; }
-    #root .ek { left:120px; width:768px; top:470px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
-    #root .et1 { left:120px; width:768px; top:540px; text-align:center; color:#fff; font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
+    #root .ek { left:120px; width:768px; top:330px; text-align:center; color: var(--gold); font-size:36px; letter-spacing:.16em; font-weight:800; }
+    #root .et1 { left:120px; width:768px; top:392px; text-align:center; color:#fff; font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--red), 0 14px 30px rgba(0,0,0,.5); }
-    #root .et2 { left:120px; width:768px; top:645px; text-align:center; color: var(--cream); font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
+    #root .et2 { left:120px; width:768px; top:492px; text-align:center; color: var(--cream); font-size:70px; white-space:nowrap; line-height:1; letter-spacing:-.02em;
       text-shadow: 0 6px 0 var(--green-2), 0 14px 30px rgba(0,0,0,.5); }
-    #root .eline { left:120px; width:660px; top:780px; display:flex; flex-direction:column; align-items:center; gap:10px; }
+    #root .edate { left:254px; width:500px; top:610px; text-align:center; background: var(--red); color:#fff;
+      border-radius:22px; padding:14px 10px 16px; border:4px solid var(--gold); box-shadow:0 14px 34px rgba(0,0,0,.4); }
+    #root .edate .d { font-size:84px; line-height:1; letter-spacing:-.01em; }
+    #root .edate .m { font-size:34px; letter-spacing:.14em; color: var(--gold); margin-top:4px; }
+    #root .eloc { left:160px; width:580px; top:842px; display:flex; align-items:center; justify-content:center; gap:16px;
+      color:#fff; font-size:34px; line-height:1.15; font-weight:800; text-align:left; }
+    #root .eloc b { font-weight:900; color: var(--cream); font-size:40px; }
+    #root .eloc .pin { width:34px; height:34px; flex:none; background: var(--gold); border-radius:50% 50% 50% 0; transform: rotate(-45deg);
+      box-shadow: inset 0 0 0 9px var(--gold), inset 0 0 0 20px var(--ink); }
+    #root .eline { left:120px; width:660px; top:972px; display:flex; flex-direction:column; align-items:center; gap:10px; }
     #root .eline .a { background: var(--gold); color: var(--ink); font-size:46px; padding:8px 22px; border-radius:12px; }
     #root .eline .b { color:#fff; font-size:40px; text-align:center; }
-    #root .etc { left:120px; width:660px; top:960px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
+    #root .etc { left:120px; width:660px; top:1150px; text-align:center; color: var(--cream); font-size:28px; font-weight:800; letter-spacing:.04em; }
 """
     files["end"] = (e0, dur, scene("end", body, css, js, dur))
 
@@ -404,7 +416,7 @@ def build_scenes(words):
         spans = "".join(
             f'<span class="cw{" g" if w["gold"] else ""}" id="c{gi}-{wi}">{esc(w["text"])}</span> '
             for wi, w in enumerate(g))
-        body.append(f'    <div class="cg" id="cg{gi}">{spans.strip()}</div>')
+        body.append(f'    <div class="cg" id="cg{gi}"><div class="ct">{spans.strip()}</div></div>')
         gs = max(0.0, g[0]["start"] - 0.05)
         nxt = groups[gi + 1][0]["start"] if gi + 1 < len(groups) else TOTAL
         seg_end = S[g[-1]["seg"]]["start"] + S[g[-1]["seg"]]["d"]
@@ -416,10 +428,12 @@ def build_scenes(words):
         js.append(f'    tl.to("#cg{gi}", {{opacity:0, duration:0.08, ease:"power2.in"}}, {ge - 0.08:.3f});')
         js.append(f'    tl.set("#cg{gi}", {{opacity:0, visibility:"hidden"}}, {ge:.3f});')
     css = """
-    #root .cg { position:absolute; left:120px; width:660px; bottom:684px; text-align:center; opacity:0;
+    #root .cg { position:absolute; left:120px; width:660px; top:1068px; height:180px; display:flex; align-items:flex-end;
+      justify-content:center; text-align:center; opacity:0;
       font-family:'Montserrat', sans-serif; font-weight:900; font-size:60px; line-height:1.08; color:#fff;
       letter-spacing:-.01em; overflow:visible;
       text-shadow: 0 4px 0 rgba(0,0,0,.85), 0 0 18px rgba(0,0,0,.55), 3px 3px 0 #000, -3px 3px 0 #000, 3px -3px 0 #000, -3px -3px 0 #000; }
+    #root .ct { width:100%; }
     #root .cw { display:inline-block; }
 """
     files["captions"] = (0, TOTAL, scene("captions", "\n".join(body), css, "\n".join(js), TOTAL))
