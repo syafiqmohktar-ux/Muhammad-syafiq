@@ -414,8 +414,8 @@ def build_scenes(words):
 """
     css = """
     #root .stk { position:absolute; height:auto; filter: drop-shadow(0 6px 14px rgba(0,0,0,.45)); opacity:0; }
-    #root #br-pesta { left:120px; top:292px; width:180px; transform-origin: 0% 0%; }
-    #root #br-banglo { left:743px; top:290px; width:145px; transform-origin: 100% 0%; }
+    #root #br-pesta { left:36px; top:120px; width:250px; transform-origin: 0% 0%; }
+    #root #br-banglo { left:834px; top:116px; width:210px; transform-origin: 100% 0%; }
 """
     files["brand"] = (b_st, b_dur, scene("brand", body, css, js, b_dur))
 
