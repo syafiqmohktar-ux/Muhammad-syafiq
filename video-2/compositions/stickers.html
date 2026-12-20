@@ -1,0 +1,45 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; 
+  --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
+  --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
+ }
+
+  .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+          background: var(--paper); color: var(--red); border-radius: 999px;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
+          box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
+           text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
+           border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
+
+
+  .stk { display: block; filter: drop-shadow(0 10px 18px rgba(0,0,0,.4)); }
+  .stk-photo { border-radius: 16px; }
+
+  </style>
+  <div id="root" data-composition-id="stickers" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="stk-l" class="clip card" data-start="0.2" data-duration="34.6" data-track-index="1" style="left:60px;top:150px">
+      <img id="stk-l-i" src="assets/img/logo-pesta-ikan.png" alt="Pesta Ikan Segar Sungai Pahang" class="stk" style="width:280px">
+    </div>
+    <div id="stk-r" class="clip card" data-start="0.45" data-duration="34.35" data-track-index="2" style="right:60px;top:150px">
+      <img id="stk-r-i" src="assets/img/banglo289.png" alt="Banglo289" class="stk stk-photo" style="width:250px">
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#stk-l-i", {opacity:0, scale:.3, rotation:-24}, {opacity:1, scale:1, rotation:-5, duration:.6, ease:"back.out(1.8)"}, 0.2);
+    tl.fromTo("#stk-r-i", {opacity:0, scale:.3, rotation:22}, {opacity:1, scale:1, rotation:5, duration:.6, ease:"back.out(1.8)"}, 0.45);
+    tl.to(["#stk-l-i", "#stk-r-i"], {opacity:0, scale:.6, duration:.25, ease:"power3.in"}, 34.5);
+    window.__timelines["stickers"] = tl;
+  </script>
+</template>

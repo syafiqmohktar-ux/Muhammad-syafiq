@@ -66,7 +66,9 @@ ffmpeg -i big_1920.mp4 -vf "fps=1/6,scale=384:-1,drawtext=text='%{pts\:hms}':x=6
 - `BODY`: senarai `(src, in, out, speaker, note)` dari transkrip, dalam urutan cerita.
   Buang pause > ~0.4 s, ulangan, salah sebut, kiraan, arahan krew.
 - `OUTRO`: klip penutup (cth. "korang boleh dapat di Banglo289").
-- Kemudian snap ke titik senyap + grid frame:
+- Suara di belakang kamera yang perlahan: buat salinan audio yang dikuatkan (ffmpeg highpass + acompressor) dan tambah teks besar di skrin (lihat `video-2`, `QBOOST`).
+- B-roll (klip tanpa temubual): guna untuk title plate dan cutaway semasa audio temubual berjalan (`BROLL` dalam `video-2/tools/build.py`).
+- Kemudian snap ke titik senyap + grid frame (snap.py dalam video-2 juga elak audio berulang bila dua potongan bertindih):
   `python3 -I tools/snap.py tools <big.wav> <small.wav> tools/cuts.json`
 
 ### 5. Bina komposisi — `tools/build.py`

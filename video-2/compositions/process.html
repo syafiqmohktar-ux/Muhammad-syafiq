@@ -1,0 +1,81 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; 
+  --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
+  --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
+ }
+
+  .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+          background: var(--paper); color: var(--red); border-radius: 999px;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
+          box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
+           text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
+           border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
+
+
+  .statn { font-size: 190px; }
+  .statn small { font-size: .5em; }
+  .statl { margin-top: 10px; font-family: var(--font-display); font-size: 40px; color: var(--ink);
+           background: var(--paper); display: inline-block; padding: 8px 22px; border-radius: 8px; }
+  .step { margin-bottom: 14px; display: inline-block; font-family: var(--font-body); font-weight: 900; font-size: 28px;
+          letter-spacing: .14em; color: var(--cream); background: var(--green); padding: 6px 16px; border-radius: 8px; }
+
+  </style>
+  <div id="root" data-composition-id="process" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="pr-loc" class="clip card zone" data-start="0.3" data-duration="3.16" data-track-index="1" style="top:900px">
+      <div id="pr-loc-p" class="pill"><span class="dot"></span>SANGKAR IKAN &middot; PEKAN</div>
+    </div>
+    <div id="pr-q" class="clip card zone" data-start="3.51" data-duration="5.54" data-track-index="1" style="top:780px">
+      <div id="pr-q-k" class="kicker" style="text-shadow:0 2px 12px rgba(0,0,0,.6)">Proses ternak</div>
+      <div id="pr-q-r" class="rule" style="width:180px"></div>
+      <div id="pr-q-t" class="retro" style="font-size:92px">BENIH<br>&darr;<br><em>BOLEH JUAL?</em></div>
+    </div>
+    <div id="pr-lt" class="clip card zone" data-start="9.1" data-duration="2.5" data-track-index="1" style="top:880px">
+      <div id="pr-lt-name" style="font-family:var(--font-display);font-size:84px;color:var(--cream);line-height:1;text-shadow:5px 5px 0 var(--red)">ENCIK RAZAK</div>
+      <div id="pr-lt-bar" style="width:220px;height:6px;background:var(--cream);margin:18px auto 16px;border-radius:3px"></div>
+      <div id="pr-lt-role" style="display:inline-block;padding:10px 20px;background:var(--green);color:var(--cream);font-weight:800;font-size:34px;border-radius:8px">Penternak Ikan Sangkar &middot; Pekan</div>
+    </div>
+    <div id="pr-45" class="clip card zone" data-start="11.75" data-duration="2.49" data-track-index="2" style="top:760px">
+      <div id="pr-45-s" class="step">01 &middot; BENIH</div><br>
+      <div id="pr-45-n" class="retro statn">4.5&ndash;5<small>&Prime;</small></div>
+      <div id="pr-45-l" class="statl">SAIZ BENIH (INCI)</div>
+    </div>
+    <div id="pr-78" class="clip card zone" data-start="17.59" data-duration="2.17" data-track-index="2" style="top:760px">
+      <div id="pr-78-s" class="step">02 &middot; TERNAK</div><br>
+      <div id="pr-78-n" class="retro statn">7&ndash;8</div>
+      <div id="pr-78-l" class="statl">BULAN BARU BOLEH TUAI</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#pr-loc-p", {opacity:0, y:30}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 0.3);
+    tl.to("#pr-loc", {opacity:0, duration:.25, ease:"power2.in"}, 3.16);
+    tl.fromTo("#pr-q-k", {opacity:0, y:20}, {opacity:1, y:0, duration:.45, ease:"expo.out"}, 3.56);
+    tl.fromTo("#pr-q-r", {scaleX:0}, {scaleX:1, duration:.45, ease:"power3.out"}, 3.71);
+    tl.fromTo("#pr-q-t", {opacity:0, scale:1.2, filter:"blur(10px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.45, ease:"expo.out"}, 3.66);
+    tl.to("#pr-q", {opacity:0, filter:"blur(8px)", duration:.22, ease:"power3.in"}, 8.8);
+    tl.fromTo("#pr-lt-name", {opacity:0, y:24, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.45, ease:"expo.out"}, 9.1);
+    tl.fromTo("#pr-lt-bar", {scaleX:0}, {scaleX:1, duration:.4, ease:"expo.out"}, 9.3);
+    tl.fromTo("#pr-lt-role", {opacity:0, clipPath:"inset(0 100% 0 0)"}, {opacity:1, clipPath:"inset(0 0% 0 0)", duration:.5, ease:"power3.out"}, 9.45);
+    tl.to("#pr-lt", {opacity:0, y:12, duration:.25, ease:"power2.in"}, 11.4);
+    tl.fromTo("#pr-45-s", {opacity:0, y:-14}, {opacity:1, y:0, duration:.35, ease:"expo.out"}, 11.8);
+    tl.fromTo("#pr-45-n", {opacity:0, scale:.5, rotation:-6}, {opacity:1, scale:1, rotation:0, duration:.55, ease:"back.out(1.7)"}, 11.85);
+    tl.fromTo("#pr-45-l", {opacity:0, y:16}, {opacity:1, y:0, duration:.4, ease:"power3.out"}, 12.05);
+    tl.to("#pr-45", {opacity:0, scale:.92, filter:"blur(6px)", duration:.25, ease:"power3.in"}, 13.96);
+    tl.fromTo("#pr-78-s", {opacity:0, y:-14}, {opacity:1, y:0, duration:.35, ease:"expo.out"}, 17.64);
+    tl.fromTo("#pr-78-n", {opacity:0, scale:.5, rotation:-6}, {opacity:1, scale:1, rotation:0, duration:.55, ease:"back.out(1.7)"}, 17.69);
+    tl.fromTo("#pr-78-l", {opacity:0, y:16}, {opacity:1, y:0, duration:.4, ease:"power3.out"}, 17.89);
+    tl.to("#pr-78", {opacity:0, scale:.92, filter:"blur(6px)", duration:.25, ease:"power3.in"}, 19.48);
+    window.__timelines["process"] = tl;
+  </script>
+</template>

@@ -1,0 +1,97 @@
+{
+ "hook": [
+  {
+   "src": "A",
+   "in": 40.4,
+   "out": 43.32,
+   "spk": "razak",
+   "note": "Sampai ke 7-8 bulan lah, baru kita boleh tuai"
+  },
+  {
+   "src": "A",
+   "in": 55.36,
+   "out": 56.62,
+   "spk": "razak",
+   "note": "Sekilo ke atas"
+  },
+  {
+   "src": "A",
+   "in": 81.12,
+   "out": 83.12,
+   "spk": "razak",
+   "note": "Biasanya tempoyak je"
+  }
+ ],
+ "body": [
+  {
+   "src": "A",
+   "in": 22.72,
+   "out": 31.76,
+   "spk": "host",
+   "note": "Sekarang ni abang ternak ni daripada benih, so macam mana proses dia ... sampai boleh dijual"
+  },
+  {
+   "src": "A",
+   "in": 31.76,
+   "out": 37.0,
+   "spk": "razak",
+   "note": "Daripada benih dia biasanya kita masuk dalam 4 inci setengah ke 5 inci benih dia"
+  },
+  {
+   "src": "A",
+   "in": 37.8,
+   "out": 43.32,
+   "spk": "razak",
+   "note": "daripada sampai 4 inci setengah tu, sampai ke 7-8 bulan lah baru kita boleh tuai"
+  },
+  {
+   "src": "A",
+   "in": 53.92,
+   "out": 55.36,
+   "spk": "host",
+   "note": "Sizing dia tu berapa?"
+  },
+  {
+   "src": "A",
+   "in": 55.36,
+   "out": 56.62,
+   "spk": "razak",
+   "note": "Sekilo ke atas"
+  },
+  {
+   "src": "A",
+   "in": 77.92,
+   "out": 80.64,
+   "spk": "razak",
+   "note": "(off-camera) Isi dia manis, masakan dia apa yang best?  [frame on Encik Razak listening]"
+  },
+  {
+   "src": "A",
+   "in": 81.12,
+   "out": 83.12,
+   "spk": "razak",
+   "note": "Biasanya tempoyak je"
+  },
+  {
+   "src": "A",
+   "in": 85.48,
+   "out": 86.76,
+   "spk": "both",
+   "note": "(both laugh)"
+  },
+  {
+   "src": "B",
+   "in": 0.0,
+   "out": 3.76,
+   "spk": "host",
+   "note": "outro: tak payah jauh-jauh ke Pekan"
+  },
+  {
+   "src": "B",
+   "in": 5.12,
+   "out": 10.28,
+   "spk": "host",
+   "note": "outro: korang boleh dapat di Banglo289"
+  }
+ ]
+}
