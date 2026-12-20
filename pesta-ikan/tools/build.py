@@ -68,7 +68,9 @@ TURNS = {"A": [(21.20, "host"), (22.00, "razak"), (23.70, "host"),
                (61.92, "host"), (62.96, "razak"),
                (115.08, "host"), (116.24, "razak"),
                (152.96, "host"), (157.95, "razak"),
-               (173.76, "razak"), (175.10, "host"), (176.32, "razak")]}
+               (173.76, "razak"), (175.10, "host"), (176.32, "razak")],
+         # outro: the host says "korang boleh dapat", Encik Razak answers "di Banglo 289"
+         "B": [(5.12, "host"), (6.30, "razak")]}
 
 # Every EDL segment marked with one speaker is a turn too (merged clips keep them).
 for seg in cuts["body"] + cuts["hook"]:
@@ -372,7 +374,8 @@ t_jauh = T("B", 1.4)
 t_b289 = T("B", 6.6)
 t_promo = T("B", 7.7)
 hh1, jj1 = bigword("en-jauh", 'TAK PAYAH<br>JAUH-JAUH KE<br><em>PEKAN!</em>', t_jauh, b[0]["start"] + b[0]["dur"], s0, 92, 720)
-hh2, jj2 = bigword("en-b289", 'DI <em>BANGLO289</em><br>KL', t_b289 - 0.6, t_promo, s0, 100)
+t_razak289 = T("B", 6.30)  # cut to Encik Razak as he says "di Banglo 289"
+hh2, jj2 = bigword("en-b289", 'DI <em>BANGLO289</em><br>KL', t_razak289, t_promo, s0, 100)
 bh = hh1 + hh2 + [f'''    <div id="en-card" class="clip card" data-start="{L(t_promo, s0)}" data-duration="{round(TOTAL - t_promo, 2)}" data-track-index="1" style="inset:0">
       <div id="en-bg" class="paper"></div>
       <div id="en-stripe" style="position:absolute;left:0;right:0;bottom:0;height:28px;background:linear-gradient(90deg,var(--red) 0 50%,var(--green) 50% 100%)"></div>
@@ -391,7 +394,7 @@ js = jj1 + jj2 + [
     f'    tl.fromTo("#en-venue", {{opacity:0, y:24}}, {{opacity:1, y:0, duration:.5, ease:"expo.out"}}, {L(t_promo + 1.25, s0)});',
     f'    tl.fromTo("#en-b289img", {{opacity:0, scale:.5, rotation:-14}}, {{opacity:1, scale:1, rotation:-4, duration:.55, ease:"back.out(1.7)"}}, {L(t_promo + 1.5, s0)});']
 add_sfx("sfx-jauh", "whoosh-short.mp3", t_jauh - 0.06, 0.35)
-add_sfx("sfx-b289", "whoosh.mp3", t_b289 - 0.66, 0.4)
+add_sfx("sfx-b289", "whoosh.mp3", t_razak289 - 0.06, 0.4)
 add_sfx("sfx-riser", "riser.mp3", t_promo + 0.45 - 10.03, 0.22)
 add_sfx("sfx-promo-hit", "impact-bass-1.mp3", t_promo + 0.49, 0.6)
 add_sfx("sfx-date", "pop.mp3", t_promo + 0.99, 0.4)
@@ -470,8 +473,9 @@ for c in clips:
     for i, w in enumerate(ws):
         t0 = q(c["start"] + max(0.0, w["s"] - c["in"]))
         t1 = q(min(c["start"] + c["dur"], c["start"] + (w["e"] - c["in"])))
-        w2 = dict(text=w["w"], s=t0, e=max(t1, t0 + 0.08), seg=w["seg"])
-        gap = cur and (w2["s"] - cur[-1]["e"] >= 0.25 or w2["seg"] != cur[-1]["seg"])
+        w2 = dict(text=w["w"], s=t0, e=max(t1, t0 + 0.08), seg=w["seg"], src_e=w["e"])
+        turn = cur and any(cur[-1]["src_e"] - 0.1 <= ts <= w["s"] + 0.05 for ts, _ in TURNS.get(c["src"], []))
+        gap = cur and (w2["s"] - cur[-1]["e"] >= 0.25 or w2["seg"] != cur[-1]["seg"] or turn)
         chars = sum(len(x["text"]) + 1 for x in cur) + len(w2["text"])
         if cur and (gap or len(cur) >= 4 or chars > 24 or re.search(r"[.?!]$", cur[-1]["text"])):
             groups.append(cur); cur = []
