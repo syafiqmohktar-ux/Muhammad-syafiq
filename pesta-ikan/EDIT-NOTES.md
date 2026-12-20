@@ -73,4 +73,5 @@ Fail: `transcript/interview.json`, `transcript/outro.json` (word-level).
 ## Untuk ubah suai
 - Ubah potongan: edit `tools/edl.py` → `python3 tools/snap.py tools <interview.wav> <outro.wav> tools/cuts.json` → `python3 tools/build.py`
 - Atau edit terus dalam HyperFrames Studio (`npx hyperframes preview`). Tarikh/lokasi end card ialah variables (`eventDate`, `venue`, `cta`).
-- Footage tidak di-commit (besar). Letak proxy 1440p H.264 25fps (dari fail 4K) di `assets/footage/interview.mp4` dan `assets/footage/outro.mp4`.
+- Footage tidak di-commit (besar). Letak proxy 1920p H.264 25fps (3414×1920, dari fail 4K: `ffmpeg -i IN -vf "fps=25,scale=3414:1920:flags=lanczos" -c:v libx264 -crf 14 -g 25 -c:a aac -b:a 256k OUT`) di `assets/footage/interview.mp4` dan `assets/footage/outro.mp4`.
+- Render akhir: `hyperframes render -q delivery -f 25 -o renders/pesta-ikan-final-1080x1920.mp4` (137.4s, -15.2 LUFS, puncak -1.0 dBTP).
