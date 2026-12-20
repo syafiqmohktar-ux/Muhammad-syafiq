@@ -1,0 +1,40 @@
+# Edit decision list: (src, in, out, speaker, note). src: A = main interview (video_20261220_212239.mp4),
+# B = outro clip (video_20261220_104026.mp4). Times are rough (Whisper); snap.py refines them to quiet points.
+# Removed: "Okay dah / okay bang" (0-2.9), "So daripada abang punya kebiasaan di kampung" and the host
+# re-asking the menu question (8.6-11.9, 14.7-17.9), the second "goreng kunyit", "Oh steam eh",
+# the repeated "lagi rasa", the first take of the steam question ("Sekali lagi bang", 42-48),
+# repeated "ikan kerai / ikan bawang", the scales (sisik) discussion (61-87: mostly cross-talk),
+# the host's home-town line with an unclear place name (92.6-94.8), "kita tak campur lagi", fillers,
+# the first take of the Pekan-vs-Temerloh tempoyak question (133-155), the repeated "memang tempoyak",
+# "ada tak perbezaan dia", "ada pakai timun kan?", "mungkin perbezaannya ... kot" and the tail (187-201).
+HOOK = [
+    ("A", 119.34, 121.70, "host",  "apa paling favourite jenis masakan"),
+    ("A", 129.42, 131.35, "razak", "takde tandingan lah tempoyak"),
+    ("A",  20.18,  22.95, "razak", "Tempoyak tu memang wajib lah"),
+]
+BODY = [
+    ("A",   2.94,   8.60, "host",  "Kita tahu di Pahang ni familiar dengan patin tempoyak lah"),
+    ("A",  11.88,  14.62, "host",  "Apa menu yang abang akan buat dengan ikan-ikan macam ni?"),
+    ("A",  17.98,  22.95, "razak", "Biasa kalau saya suka pun, tempoyak tu memang wajib lah"),
+    ("A",  23.10,  26.95, "razak", "Lepas tu kita boleh goreng, goreng kunyit"),
+    ("A",  29.48,  31.35, "razak", "Setengah tu saya buat steam"),
+    ("A",  33.24,  35.70, "razak", "So steam tu"),
+    ("A",  36.62,  42.05, "razak", "lagi rasa isi ikan tu, dengan kombinasi kicap, dia akan lagi rasa lah"),
+    ("A",  49.14,  51.38, "host",  "Ikan apa yang abang buat steam tu?"),
+    ("A",  51.42,  55.00, "razak", "Ikan biasanya yang buat steam tu, ikan kerai"),
+    ("A",  57.98,  58.62, "razak", "ikan bawang"),
+    ("A",  59.70,  60.95, "razak", "ikan yang macam patin buah"),
+    ("A",  88.64,  92.40, "host",  "kalau dekat tempat saya, saya asal daripada Temerloh"),
+    ("A",  94.82, 100.40, "host",  "dekat nenek saya dulu dia selalu buat bakar tawar, abang pernah makan tak?"),
+    ("A", 100.58, 104.75, "host",  "bakar tawar pun rasa isi dia sedap, lagi autentik rasa dia"),
+    ("A", 107.92, 109.45, "host",  "kita akan cicah dengan air asam"),
+    ("A", 116.00, 122.60, "host",  "daripada banyak menu ni yang abang ceritakan tadi, apa paling favourite jenis masakan yang abang suka?"),
+    ("A", 123.32, 125.55, "razak", "memang favourite, memang tempoyak"),
+    ("A", 127.56, 131.35, "razak", "memang takde lawan, takde tandingan lah tempoyak"),
+    ("A", 160.50, 162.55, "host",  "so abang berasal daripada Pekan"),
+    ("A", 164.48, 171.98, "host",  "kan kita memang dah terkenal dengan masak tempoyak, adakah perbezaan masak tempoyak di Temerloh di Pekan ni?"),
+    ("A", 174.08, 178.80, "razak", "rasanya takde perbezaan, sama je, pakai tempoyak juga pakai timun"),
+    ("A", 182.22, 186.62, "host",  "mungkin tempoyak daripada sini kaw sikit lah"),
+    ("B",   0.00,   3.52, "host",  "outro: tak payah jauh-jauh ke Pekan"),
+    ("B",   5.30,  10.30, "host",  "outro: korang boleh dapat di Banglo289"),
+]

@@ -1,0 +1,101 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; 
+  --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
+  --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
+ }
+
+  .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+          background: var(--paper); color: var(--red); border-radius: 999px;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
+          box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
+           text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
+           border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
+
+
+  .listc { left: 120px; right: 180px; padding: 26px 34px 16px; text-align: left; }
+  .listc .kicker { text-align: center; }
+  .row { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; font-family: var(--font-display);
+         font-size: 40px; color: var(--paper); border-bottom: 1px solid rgba(244,223,192,.12); }
+  .row .num { font-family: var(--font-body); font-weight: 900; font-size: 28px; color: var(--hi); letter-spacing: .1em; }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+          background: rgba(20,18,16,.78); border: 2px solid rgba(244,223,192,.25);
+          font-family: var(--font-display); font-size: 38px; color: var(--paper); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+  .fdot { width: 14px; height: 14px; border-radius: 50%; background: #5fae84; }
+  .stamp { display: inline-block; font-family: var(--font-display); font-size: 100px; color: var(--red);
+           background: var(--paper); padding: 10px 34px; border: 6px solid var(--red); border-radius: 14px;
+           box-shadow: 0 16px 40px rgba(0,0,0,.35); }
+
+  .tg { margin-left: 12px; font-family: var(--font-body); font-weight: 900; font-size: 24px; letter-spacing: .06em; text-transform: uppercase;
+        background: var(--red); color: var(--cream); padding: 4px 10px; border-radius: 8px; vertical-align: middle; }
+
+  </style>
+  <div id="root" data-composition-id="menu" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="mn-loc" class="clip card zone" data-start="0.3" data-duration="4.04" data-track-index="1" style="top:900px">
+      <div id="mn-loc-p" class="pill"><span class="dot"></span>SANGKAR IKAN &middot; PEKAN</div>
+    </div>
+    <div id="mn-pt" class="clip card zone" data-start="4.39" data-duration="1.93" data-track-index="2" style="top:700px"><div id="mn-pt-t" class="retro" style="font-size:120px">PATIN<br><em>TEMPOYAK</em></div></div>
+    <div id="mn-q" class="clip card zone" data-start="6.44" data-duration="2.16" data-track-index="2" style="top:700px"><div id="mn-q-t" class="retro" style="font-size:130px">MENU<br><em>APA?</em></div></div>
+    <div id="mn-lt" class="clip card zone" data-start="8.62" data-duration="2.0" data-track-index="1" style="top:880px">
+      <div id="mn-lt-name" style="font-family:var(--font-display);font-size:84px;color:var(--cream);line-height:1;text-shadow:5px 5px 0 var(--red)">ENCIK RAZAK</div>
+      <div id="mn-lt-bar" style="width:220px;height:6px;background:var(--cream);margin:18px auto 16px;border-radius:3px"></div>
+      <div id="mn-lt-role" style="display:inline-block;padding:10px 20px;background:var(--green);color:var(--cream);font-weight:800;font-size:34px;border-radius:8px">Penternak Ikan Sangkar &middot; Pekan</div>
+    </div>
+    <div id="mn-list" class="clip card glass listc" data-start="10.72" data-duration="11.52" data-track-index="1" style="top:820px">
+      <div id="mn-list-h" class="kicker">Menu kampung Encik Razak</div>
+      <div id="mn-list-r" class="rule"></div>
+      <div id="mn-list-1" class="row"><span class="num">01</span><span>Masak tempoyak <span class='tg'>wajib</span></span></div>
+      <div id="mn-list-2" class="row"><span class="num">02</span><span>Goreng kunyit</span></div>
+      <div id="mn-list-3" class="row"><span class="num">03</span><span>Steam</span></div>
+    </div>
+    <div id="mn-kicap" class="clip card zone" data-start="25.54" data-duration="2.46" data-track-index="2" style="top:700px"><div id="mn-kicap-t" class="retro" style="font-size:130px">STEAM +<br><em>KICAP</em></div></div>
+    <div id="fs-panel" class="clip card zone" data-start="28.22" data-duration="9.02" data-track-index="1" style="top:820px">
+      <div id="fs-head" class="kicker" style="color:var(--cream);text-shadow:0 2px 12px rgba(0,0,0,.6)">Ikan untuk steam</div>
+      <div id="fs-rule" class="rule" style="width:180px"></div>
+      <div class="chips">
+        <div id="fs-1" class="chip"><span class="fdot"></span>Kerai</div>
+        <div id="fs-2" class="chip"><span class="fdot"></span>Bawang</div>
+        <div id="fs-3" class="chip"><span class="fdot"></span>Patin Buah</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#mn-loc-p", {opacity:0, y:30}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 0.3);
+    tl.to("#mn-loc", {opacity:0, duration:.25, ease:"power2.in"}, 4.04);
+    tl.fromTo("#mn-pt-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 4.39);
+    tl.to("#mn-pt-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 6.1);
+    tl.fromTo("#mn-q-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 6.44);
+    tl.to("#mn-q-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 8.38);
+    tl.fromTo("#mn-lt-name", {opacity:0, y:24, filter:"blur(8px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.45, ease:"expo.out"}, 8.62);
+    tl.fromTo("#mn-lt-bar", {scaleX:0}, {scaleX:1, duration:.4, ease:"expo.out"}, 8.82);
+    tl.fromTo("#mn-lt-role", {opacity:0, clipPath:"inset(0 100% 0 0)"}, {opacity:1, clipPath:"inset(0 0% 0 0)", duration:.5, ease:"power3.out"}, 8.97);
+    tl.to("#mn-lt", {opacity:0, y:12, duration:.25, ease:"power2.in"}, 10.47);
+    tl.fromTo("#mn-list", {opacity:0, y:40}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 10.72);
+    tl.fromTo("#mn-list-r", {scaleX:0}, {scaleX:1, duration:.45, ease:"power3.out"}, 10.92);
+    tl.fromTo("#mn-list-1", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 10.92);
+    tl.fromTo("#mn-list-2", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 15.72);
+    tl.fromTo("#mn-list-3", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 19.0);
+    tl.to("#mn-list", {opacity:0, y:30, duration:.3, ease:"power3.in"}, 21.92);
+    tl.fromTo("#mn-kicap-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 25.54);
+    tl.to("#mn-kicap-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 27.78);
+    tl.fromTo("#fs-head", {opacity:0, y:20}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 28.22);
+    tl.fromTo("#fs-rule", {scaleX:0}, {scaleX:1, duration:.5, ease:"power3.out"}, 28.42);
+    tl.fromTo("#fs-1", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 33.4);
+    tl.fromTo("#fs-2", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 34.6);
+    tl.fromTo("#fs-3", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 35.68);
+    tl.to("#fs-panel", {opacity:0, y:20, duration:.3, ease:"power3.in"}, 36.89);
+    window.__timelines["menu"] = tl;
+  </script>
+</template>

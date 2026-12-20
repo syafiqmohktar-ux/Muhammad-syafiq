@@ -1,0 +1,323 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; 
+  --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
+  --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
+ }
+
+  .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+          background: var(--paper); color: var(--red); border-radius: 999px;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
+          box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
+           text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
+           border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
+
+
+  .cap { position: absolute; left: 120px; right: 180px; bottom: 470px; text-align: center; }
+  .capbox { display: inline-block; padding: 10px 22px 12px; border-radius: 16px; background: rgba(0,0,0,.38);
+            font-family: var(--font-display); font-size: 54px; line-height: 1.12; color: #fff;
+            text-shadow: 0 3px 0 rgba(0,0,0,.55); }
+
+  </style>
+  <div id="root" data-composition-id="captions" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="cap001" class="clip cap" data-start="0.10" data-duration="1.01" data-track-index="1"><div class="capbox"><span id="cap001w0" class="w">apa</span> <span id="cap001w1" class="w">paling</span> <span id="cap001w2" class="w">favourite</span></div></div>
+    <div id="cap002" class="clip cap" data-start="1.11" data-duration="1.40" data-track-index="1"><div class="capbox"><span id="cap002w0" class="w">jenis</span> <span id="cap002w1" class="w">masakan</span></div></div>
+    <div id="cap003" class="clip cap" data-start="2.51" data-duration="1.96" data-track-index="1"><div class="capbox"><span id="cap003w0" class="w">takde</span> <span id="cap003w1" class="w">tandingan</span> <span id="cap003w2" class="w">lah</span> <span id="cap003w3" class="w">tempoyak</span></div></div>
+    <div id="cap004" class="clip cap" data-start="4.47" data-duration="3.10" data-track-index="1"><div class="capbox"><span id="cap004w0" class="w">Tempoyak</span> <span id="cap004w1" class="w">tu</span> <span id="cap004w2" class="w">memang</span> <span id="cap004w3" class="w">wajib</span> <span id="cap004w4" class="w">lah</span></div></div>
+    <div id="cap005" class="clip cap" data-start="9.67" data-duration="2.86" data-track-index="1"><div class="capbox"><span id="cap005w0" class="w">Kita</span> <span id="cap005w1" class="w">tahu</span> <span id="cap005w2" class="w">di</span> <span id="cap005w3" class="w">Pahang</span> <span id="cap005w4" class="w">ni</span></div></div>
+    <div id="cap006" class="clip cap" data-start="13.11" data-duration="1.80" data-track-index="1"><div class="capbox"><span id="cap006w0" class="w">Familiar</span> <span id="cap006w1" class="w">dengan</span> <span id="cap006w2" class="w">patin</span></div></div>
+    <div id="cap007" class="clip cap" data-start="14.91" data-duration="0.68" data-track-index="1"><div class="capbox"><span id="cap007w0" class="w">tempoyak</span> <span id="cap007w1" class="w">lah</span></div></div>
+    <div id="cap008" class="clip cap" data-start="15.59" data-duration="1.16" data-track-index="1"><div class="capbox"><span id="cap008w0" class="w">Apa</span> <span id="cap008w1" class="w">menu</span> <span id="cap008w2" class="w">apa</span> <span id="cap008w3" class="w">yang</span></div></div>
+    <div id="cap009" class="clip cap" data-start="16.75" data-duration="0.68" data-track-index="1"><div class="capbox"><span id="cap009w0" class="w">abang</span> <span id="cap009w1" class="w">akan</span> <span id="cap009w2" class="w">buat</span> <span id="cap009w3" class="w">dengan</span></div></div>
+    <div id="cap010" class="clip cap" data-start="17.43" data-duration="0.96" data-track-index="1"><div class="capbox"><span id="cap010w0" class="w">ikan-ikan</span> <span id="cap010w1" class="w">macam</span> <span id="cap010w2" class="w">ni</span></div></div>
+    <div id="cap011" class="clip cap" data-start="18.39" data-duration="2.20" data-track-index="1"><div class="capbox"><span id="cap011w0" class="w">Biasa</span> <span id="cap011w1" class="w">kalau</span> <span id="cap011w2" class="w">saya</span> <span id="cap011w3" class="w">suka</span> <span id="cap011w4" class="w">pun</span></div></div>
+    <div id="cap012" class="clip cap" data-start="20.59" data-duration="2.88" data-track-index="1"><div class="capbox"><span id="cap012w0" class="w">Tempoyak</span> <span id="cap012w1" class="w">tu</span> <span id="cap012w2" class="w">memang</span> <span id="cap012w3" class="w">wajib</span> <span id="cap012w4" class="w">lah</span></div></div>
+    <div id="cap013" class="clip cap" data-start="23.47" data-duration="2.56" data-track-index="1"><div class="capbox"><span id="cap013w0" class="w">Lepas</span> <span id="cap013w1" class="w">tu</span> <span id="cap013w2" class="w">kita</span> <span id="cap013w3" class="w">boleh</span> <span id="cap013w4" class="w">goreng</span></div></div>
+    <div id="cap014" class="clip cap" data-start="26.03" data-duration="1.40" data-track-index="1"><div class="capbox"><span id="cap014w0" class="w">Goreng</span> <span id="cap014w1" class="w">kunyit</span></div></div>
+    <div id="cap015" class="clip cap" data-start="27.43" data-duration="2.00" data-track-index="1"><div class="capbox"><span id="cap015w0" class="w">Setengah</span> <span id="cap015w1" class="w">tu</span> <span id="cap015w2" class="w">saya</span> <span id="cap015w3" class="w">buat</span> <span id="cap015w4" class="w">steam</span></div></div>
+    <div id="cap016" class="clip cap" data-start="29.43" data-duration="2.68" data-track-index="1"><div class="capbox"><span id="cap016w0" class="w">So</span> <span id="cap016w1" class="w">steam</span> <span id="cap016w2" class="w">tu</span></div></div>
+    <div id="cap017" class="clip cap" data-start="32.11" data-duration="1.78" data-track-index="1"><div class="capbox"><span id="cap017w0" class="w">Lagi</span> <span id="cap017w1" class="w">rasa</span> <span id="cap017w2" class="w">isi</span> <span id="cap017w3" class="w">ikan</span> <span id="cap017w4" class="w">tu</span></div></div>
+    <div id="cap018" class="clip cap" data-start="34.31" data-duration="1.68" data-track-index="1"><div class="capbox"><span id="cap018w0" class="w">Dengan</span> <span id="cap018w1" class="w">kombinasi</span> <span id="cap018w2" class="w">kicap</span></div></div>
+    <div id="cap019" class="clip cap" data-start="35.99" data-duration="1.80" data-track-index="1"><div class="capbox"><span id="cap019w0" class="w">Dia</span> <span id="cap019w1" class="w">akan</span> <span id="cap019w2" class="w">lagi</span> <span id="cap019w3" class="w">rasa</span> <span id="cap019w4" class="w">lah</span></div></div>
+    <div id="cap020" class="clip cap" data-start="37.79" data-duration="1.84" data-track-index="1"><div class="capbox"><span id="cap020w0" class="w">Ikan</span> <span id="cap020w1" class="w">apa</span> <span id="cap020w2" class="w">yang</span> <span id="cap020w3" class="w">abang</span></div></div>
+    <div id="cap021" class="clip cap" data-start="39.63" data-duration="0.48" data-track-index="1"><div class="capbox"><span id="cap021w0" class="w">buat</span> <span id="cap021w1" class="w">steam</span> <span id="cap021w2" class="w">tu</span></div></div>
+    <div id="cap022" class="clip cap" data-start="40.11" data-duration="2.36" data-track-index="1"><div class="capbox"><span id="cap022w0" class="w">Ikan</span> <span id="cap022w1" class="w">biasanya</span> <span id="cap022w2" class="w">yang</span> <span id="cap022w3" class="w">buat</span></div></div>
+    <div id="cap023" class="clip cap" data-start="42.47" data-duration="0.44" data-track-index="1"><div class="capbox"><span id="cap023w0" class="w">steam</span> <span id="cap023w1" class="w">tu</span></div></div>
+    <div id="cap024" class="clip cap" data-start="42.91" data-duration="1.02" data-track-index="1"><div class="capbox"><span id="cap024w0" class="w">Ikan</span> <span id="cap024w1" class="w">kerai</span></div></div>
+    <div id="cap025" class="clip cap" data-start="44.03" data-duration="0.98" data-track-index="1"><div class="capbox"><span id="cap025w0" class="w">Ikan</span> <span id="cap025w1" class="w">bawang</span></div></div>
+    <div id="cap026" class="clip cap" data-start="45.11" data-duration="1.14" data-track-index="1"><div class="capbox"><span id="cap026w0" class="w">macam</span> <span id="cap026w1" class="w">patin</span> <span id="cap026w2" class="w">buah</span></div></div>
+    <div id="cap027" class="clip cap" data-start="46.35" data-duration="1.20" data-track-index="1"><div class="capbox"><span id="cap027w0" class="w">kalau</span> <span id="cap027w1" class="w">dekat</span> <span id="cap027w2" class="w">tempat</span> <span id="cap027w3" class="w">saya</span></div></div>
+    <div id="cap028" class="clip cap" data-start="47.55" data-duration="2.46" data-track-index="1"><div class="capbox"><span id="cap028w0" class="w">saya</span> <span id="cap028w1" class="w">asal</span> <span id="cap028w2" class="w">daripada</span> <span id="cap028w3" class="w">Temerloh</span></div></div>
+    <div id="cap029" class="clip cap" data-start="50.23" data-duration="1.52" data-track-index="1"><div class="capbox"><span id="cap029w0" class="w">dekat</span> <span id="cap029w1" class="w">nenek</span> <span id="cap029w2" class="w">saya</span> <span id="cap029w3" class="w">dulu</span></div></div>
+    <div id="cap030" class="clip cap" data-start="51.75" data-duration="2.04" data-track-index="1"><div class="capbox"><span id="cap030w0" class="w">dia</span> <span id="cap030w1" class="w">selalu</span> <span id="cap030w2" class="w">buat</span> <span id="cap030w3" class="w">bakar</span> <span id="cap030w4" class="w">tawar</span></div></div>
+    <div id="cap031" class="clip cap" data-start="53.79" data-duration="1.98" data-track-index="1"><div class="capbox"><span id="cap031w0" class="w">abang</span> <span id="cap031w1" class="w">pernah</span> <span id="cap031w2" class="w">makan</span> <span id="cap031w3" class="w">tak?</span></div></div>
+    <div id="cap032" class="clip cap" data-start="55.79" data-duration="1.64" data-track-index="1"><div class="capbox"><span id="cap032w0" class="w">bakar</span> <span id="cap032w1" class="w">tawar</span> <span id="cap032w2" class="w">pun</span> <span id="cap032w3" class="w">rasa</span></div></div>
+    <div id="cap033" class="clip cap" data-start="57.43" data-duration="1.16" data-track-index="1"><div class="capbox"><span id="cap033w0" class="w">isi</span> <span id="cap033w1" class="w">dia</span> <span id="cap033w2" class="w">sedap</span></div></div>
+    <div id="cap034" class="clip cap" data-start="58.59" data-duration="1.36" data-track-index="1"><div class="capbox"><span id="cap034w0" class="w">lagi</span> <span id="cap034w1" class="w">autentik</span> <span id="cap034w2" class="w">rasa</span> <span id="cap034w3" class="w">dia</span></div></div>
+    <div id="cap035" class="clip cap" data-start="59.95" data-duration="0.88" data-track-index="1"><div class="capbox"><span id="cap035w0" class="w">kita</span> <span id="cap035w1" class="w">akan</span> <span id="cap035w2" class="w">cicah</span> <span id="cap035w3" class="w">dengan</span></div></div>
+    <div id="cap036" class="clip cap" data-start="60.83" data-duration="0.68" data-track-index="1"><div class="capbox"><span id="cap036w0" class="w">air</span> <span id="cap036w1" class="w">asam</span></div></div>
+    <div id="cap037" class="clip cap" data-start="61.51" data-duration="1.64" data-track-index="1"><div class="capbox"><span id="cap037w0" class="w">daripada</span> <span id="cap037w1" class="w">banyak</span> <span id="cap037w2" class="w">menu</span> <span id="cap037w3" class="w">ni</span></div></div>
+    <div id="cap038" class="clip cap" data-start="63.15" data-duration="1.44" data-track-index="1"><div class="capbox"><span id="cap038w0" class="w">yang</span> <span id="cap038w1" class="w">abang</span> <span id="cap038w2" class="w">ceritakan</span> <span id="cap038w3" class="w">kat</span></div></div>
+    <div id="cap039" class="clip cap" data-start="64.59" data-duration="0.24" data-track-index="1"><div class="capbox"><span id="cap039w0" class="w">saya</span> <span id="cap039w1" class="w">tadi</span></div></div>
+    <div id="cap040" class="clip cap" data-start="64.83" data-duration="1.12" data-track-index="1"><div class="capbox"><span id="cap040w0" class="w">apa</span> <span id="cap040w1" class="w">paling</span> <span id="cap040w2" class="w">favourite</span></div></div>
+    <div id="cap041" class="clip cap" data-start="65.95" data-duration="1.36" data-track-index="1"><div class="capbox"><span id="cap041w0" class="w">jenis</span> <span id="cap041w1" class="w">masakan</span></div></div>
+    <div id="cap042" class="clip cap" data-start="67.31" data-duration="0.94" data-track-index="1"><div class="capbox"><span id="cap042w0" class="w">yang</span> <span id="cap042w1" class="w">abang</span> <span id="cap042w2" class="w">suka?</span></div></div>
+    <div id="cap043" class="clip cap" data-start="68.43" data-duration="1.16" data-track-index="1"><div class="capbox"><span id="cap043w0" class="w">memang</span> <span id="cap043w1" class="w">favourite</span> <span id="cap043w2" class="w">memang</span></div></div>
+    <div id="cap044" class="clip cap" data-start="69.59" data-duration="1.24" data-track-index="1"><div class="capbox"><span id="cap044w0" class="w">tempoyak</span></div></div>
+    <div id="cap045" class="clip cap" data-start="70.83" data-duration="1.80" data-track-index="1"><div class="capbox"><span id="cap045w0" class="w">memang</span> <span id="cap045w1" class="w">takde</span> <span id="cap045w2" class="w">lawan</span></div></div>
+    <div id="cap046" class="clip cap" data-start="72.63" data-duration="2.12" data-track-index="1"><div class="capbox"><span id="cap046w0" class="w">takde</span> <span id="cap046w1" class="w">tandingan</span> <span id="cap046w2" class="w">lah</span> <span id="cap046w3" class="w">tempoyak</span></div></div>
+    <div id="cap047" class="clip cap" data-start="74.75" data-duration="1.60" data-track-index="1"><div class="capbox"><span id="cap047w0" class="w">so</span> <span id="cap047w1" class="w">abang</span> <span id="cap047w2" class="w">berasal</span></div></div>
+    <div id="cap048" class="clip cap" data-start="76.35" data-duration="0.40" data-track-index="1"><div class="capbox"><span id="cap048w0" class="w">daripada</span> <span id="cap048w1" class="w">Pekan</span></div></div>
+    <div id="cap049" class="clip cap" data-start="76.75" data-duration="1.40" data-track-index="1"><div class="capbox"><span id="cap049w0" class="w">kan</span> <span id="cap049w1" class="w">kita</span> <span id="cap049w2" class="w">memang</span> <span id="cap049w3" class="w">dah</span></div></div>
+    <div id="cap050" class="clip cap" data-start="78.15" data-duration="0.68" data-track-index="1"><div class="capbox"><span id="cap050w0" class="w">terkenal</span> <span id="cap050w1" class="w">dengan</span></div></div>
+    <div id="cap051" class="clip cap" data-start="78.83" data-duration="1.28" data-track-index="1"><div class="capbox"><span id="cap051w0" class="w">masak</span> <span id="cap051w1" class="w">tempoyak</span></div></div>
+    <div id="cap052" class="clip cap" data-start="80.11" data-duration="1.64" data-track-index="1"><div class="capbox"><span id="cap052w0" class="w">adakah</span> <span id="cap052w1" class="w">perbezaan</span> <span id="cap052w2" class="w">masak</span></div></div>
+    <div id="cap053" class="clip cap" data-start="81.75" data-duration="1.58" data-track-index="1"><div class="capbox"><span id="cap053w0" class="w">tempoyak</span> <span id="cap053w1" class="w">di</span> <span id="cap053w2" class="w">Temerloh</span></div></div>
+    <div id="cap054" class="clip cap" data-start="83.95" data-duration="0.52" data-track-index="1"><div class="capbox"><span id="cap054w0" class="w">Pekan</span> <span id="cap054w1" class="w">ni?</span></div></div>
+    <div id="cap055" class="clip cap" data-start="84.47" data-duration="1.28" data-track-index="1"><div class="capbox"><span id="cap055w0" class="w">dia</span> <span id="cap055w1" class="w">rasanya</span> <span id="cap055w2" class="w">takde</span> <span id="cap055w3" class="w">perbezaannya</span></div></div>
+    <div id="cap056" class="clip cap" data-start="85.75" data-duration="1.52" data-track-index="1"><div class="capbox"><span id="cap056w0" class="w">sama</span> <span id="cap056w1" class="w">je</span> <span id="cap056w2" class="w">rasanya</span></div></div>
+    <div id="cap057" class="clip cap" data-start="87.27" data-duration="1.16" data-track-index="1"><div class="capbox"><span id="cap057w0" class="w">pakai</span> <span id="cap057w1" class="w">tempoyak</span> <span id="cap057w2" class="w">juga</span></div></div>
+    <div id="cap058" class="clip cap" data-start="88.43" data-duration="0.88" data-track-index="1"><div class="capbox"><span id="cap058w0" class="w">pakai</span> <span id="cap058w1" class="w">timun</span></div></div>
+    <div id="cap059" class="clip cap" data-start="89.31" data-duration="2.68" data-track-index="1"><div class="capbox"><span id="cap059w0" class="w">mungkin</span> <span id="cap059w1" class="w">tempoyak</span></div></div>
+    <div id="cap060" class="clip cap" data-start="91.99" data-duration="0.40" data-track-index="1"><div class="capbox"><span id="cap060w0" class="w">daripada</span> <span id="cap060w1" class="w">sini</span></div></div>
+    <div id="cap061" class="clip cap" data-start="92.39" data-duration="1.48" data-track-index="1"><div class="capbox"><span id="cap061w0" class="w">kaw</span> <span id="cap061w1" class="w">sikit</span> <span id="cap061w2" class="w">lah</span></div></div>
+    <div id="cap062" class="clip cap" data-start="93.87" data-duration="1.04" data-track-index="1"><div class="capbox"><span id="cap062w0" class="w">Ok</span> <span id="cap062w1" class="w">so</span> <span id="cap062w2" class="w">korang</span> <span id="cap062w3" class="w">tak</span></div></div>
+    <div id="cap063" class="clip cap" data-start="94.91" data-duration="0.84" data-track-index="1"><div class="capbox"><span id="cap063w0" class="w">payah</span> <span id="cap063w1" class="w">datang</span> <span id="cap063w2" class="w">jauh-jauh</span></div></div>
+    <div id="cap064" class="clip cap" data-start="95.75" data-duration="1.00" data-track-index="1"><div class="capbox"><span id="cap064w0" class="w">ke</span> <span id="cap064w1" class="w">Pekan</span> <span id="cap064w2" class="w">untuk</span> <span id="cap064w3" class="w">dapatkan</span></div></div>
+    <div id="cap065" class="clip cap" data-start="96.75" data-duration="0.94" data-track-index="1"><div class="capbox"><span id="cap065w0" class="w">ikan</span> <span id="cap065w1" class="w">segar</span></div></div>
+    <div id="cap066" class="clip cap" data-start="98.03" data-duration="0.80" data-track-index="1"><div class="capbox"><span id="cap066w0" class="w">Korang</span> <span id="cap066w1" class="w">boleh</span> <span id="cap066w2" class="w">dapat</span></div></div>
+    <div id="cap067" class="clip cap" data-start="98.83" data-duration="0.94" data-track-index="1"><div class="capbox"><span id="cap067w0" class="w">di</span> <span id="cap067w1" class="w">Banglo289</span></div></div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#cap001w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 0.10);
+    tl.fromTo("#cap001w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 0.44);
+    tl.fromTo("#cap001w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 0.84);
+    tl.fromTo("#cap002w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 1.16);
+    tl.fromTo("#cap002w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 2.20);
+    tl.fromTo("#cap003w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 2.56);
+    tl.fromTo("#cap003w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 3.64);
+    tl.fromTo("#cap003w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 4.12);
+    tl.fromTo("#cap003w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 4.24);
+    tl.fromTo("#cap004w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 4.52);
+    tl.fromTo("#cap004w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 5.32);
+    tl.fromTo("#cap004w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 5.40);
+    tl.fromTo("#cap004w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 5.64);
+    tl.fromTo("#cap004w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 6.80);
+    tl.fromTo("#cap005w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 9.72);
+    tl.fromTo("#cap005w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 10.16);
+    tl.fromTo("#cap005w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 10.84);
+    tl.fromTo("#cap005w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 11.24);
+    tl.fromTo("#cap005w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 12.08);
+    tl.fromTo("#cap006w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 13.16);
+    tl.fromTo("#cap006w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 13.84);
+    tl.fromTo("#cap006w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 14.16);
+    tl.fromTo("#cap007w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 14.96);
+    tl.fromTo("#cap007w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 15.28);
+    tl.fromTo("#cap008w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 15.64);
+    tl.fromTo("#cap008w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 16.16);
+    tl.fromTo("#cap008w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 16.48);
+    tl.fromTo("#cap008w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 16.65);
+    tl.fromTo("#cap009w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 16.80);
+    tl.fromTo("#cap009w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 17.04);
+    tl.fromTo("#cap009w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 17.12);
+    tl.fromTo("#cap009w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 17.33);
+    tl.fromTo("#cap010w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 17.48);
+    tl.fromTo("#cap010w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 18.08);
+    tl.fromTo("#cap010w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 18.28);
+    tl.fromTo("#cap011w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 18.44);
+    tl.fromTo("#cap011w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 19.08);
+    tl.fromTo("#cap011w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 19.44);
+    tl.fromTo("#cap011w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 20.00);
+    tl.fromTo("#cap011w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 20.32);
+    tl.fromTo("#cap012w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 20.64);
+    tl.fromTo("#cap012w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 21.40);
+    tl.fromTo("#cap012w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 21.52);
+    tl.fromTo("#cap012w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 21.72);
+    tl.fromTo("#cap012w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 22.88);
+    tl.fromTo("#cap013w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 23.52);
+    tl.fromTo("#cap013w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 24.68);
+    tl.fromTo("#cap013w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 24.88);
+    tl.fromTo("#cap013w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 25.16);
+    tl.fromTo("#cap013w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 25.44);
+    tl.fromTo("#cap014w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 26.08);
+    tl.fromTo("#cap014w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 26.88);
+    tl.fromTo("#cap015w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 27.48);
+    tl.fromTo("#cap015w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 28.04);
+    tl.fromTo("#cap015w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 28.20);
+    tl.fromTo("#cap015w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 28.72);
+    tl.fromTo("#cap015w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 29.12);
+    tl.fromTo("#cap016w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 29.48);
+    tl.fromTo("#cap016w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 30.48);
+    tl.fromTo("#cap016w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 31.84);
+    tl.fromTo("#cap017w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 32.16);
+    tl.fromTo("#cap017w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 32.48);
+    tl.fromTo("#cap017w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 32.72);
+    tl.fromTo("#cap017w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 33.16);
+    tl.fromTo("#cap017w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 33.52);
+    tl.fromTo("#cap018w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 34.36);
+    tl.fromTo("#cap018w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 34.92);
+    tl.fromTo("#cap018w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 35.36);
+    tl.fromTo("#cap019w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 36.04);
+    tl.fromTo("#cap019w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 36.40);
+    tl.fromTo("#cap019w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 36.84);
+    tl.fromTo("#cap019w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 37.04);
+    tl.fromTo("#cap019w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 37.36);
+    tl.fromTo("#cap020w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 37.84);
+    tl.fromTo("#cap020w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 38.40);
+    tl.fromTo("#cap020w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 38.60);
+    tl.fromTo("#cap020w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 38.84);
+    tl.fromTo("#cap021w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 39.68);
+    tl.fromTo("#cap021w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 39.80);
+    tl.fromTo("#cap021w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 40.00);
+    tl.fromTo("#cap022w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 40.16);
+    tl.fromTo("#cap022w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 41.04);
+    tl.fromTo("#cap022w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 41.68);
+    tl.fromTo("#cap022w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 42.00);
+    tl.fromTo("#cap023w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 42.52);
+    tl.fromTo("#cap023w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 42.80);
+    tl.fromTo("#cap024w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 42.96);
+    tl.fromTo("#cap024w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 43.12);
+    tl.fromTo("#cap025w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 44.08);
+    tl.fromTo("#cap025w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 44.32);
+    tl.fromTo("#cap026w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 45.16);
+    tl.fromTo("#cap026w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 45.36);
+    tl.fromTo("#cap026w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 45.68);
+    tl.fromTo("#cap027w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 46.40);
+    tl.fromTo("#cap027w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 46.84);
+    tl.fromTo("#cap027w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 47.16);
+    tl.fromTo("#cap027w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 47.44);
+    tl.fromTo("#cap028w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 47.60);
+    tl.fromTo("#cap028w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 48.04);
+    tl.fromTo("#cap028w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 49.24);
+    tl.fromTo("#cap028w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 49.44);
+    tl.fromTo("#cap029w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 50.28);
+    tl.fromTo("#cap029w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 50.88);
+    tl.fromTo("#cap029w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 51.44);
+    tl.fromTo("#cap029w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 51.56);
+    tl.fromTo("#cap030w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 51.80);
+    tl.fromTo("#cap030w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 52.20);
+    tl.fromTo("#cap030w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 52.56);
+    tl.fromTo("#cap030w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 52.92);
+    tl.fromTo("#cap030w4", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 53.60);
+    tl.fromTo("#cap031w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 53.84);
+    tl.fromTo("#cap031w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 54.72);
+    tl.fromTo("#cap031w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 55.24);
+    tl.fromTo("#cap031w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 55.44);
+    tl.fromTo("#cap032w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 55.84);
+    tl.fromTo("#cap032w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 56.48);
+    tl.fromTo("#cap032w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 57.08);
+    tl.fromTo("#cap032w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 57.24);
+    tl.fromTo("#cap033w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 57.48);
+    tl.fromTo("#cap033w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 57.88);
+    tl.fromTo("#cap033w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 58.00);
+    tl.fromTo("#cap034w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 58.64);
+    tl.fromTo("#cap034w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 58.72);
+    tl.fromTo("#cap034w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 59.68);
+    tl.fromTo("#cap034w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 59.85);
+    tl.fromTo("#cap035w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 60.00);
+    tl.fromTo("#cap035w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 60.20);
+    tl.fromTo("#cap035w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 60.32);
+    tl.fromTo("#cap035w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 60.73);
+    tl.fromTo("#cap036w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 60.88);
+    tl.fromTo("#cap036w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 61.28);
+    tl.fromTo("#cap037w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 61.56);
+    tl.fromTo("#cap037w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 62.28);
+    tl.fromTo("#cap037w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 62.48);
+    tl.fromTo("#cap037w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 62.96);
+    tl.fromTo("#cap038w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 63.20);
+    tl.fromTo("#cap038w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 63.64);
+    tl.fromTo("#cap038w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 64.12);
+    tl.fromTo("#cap038w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 64.49);
+    tl.fromTo("#cap039w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 64.64);
+    tl.fromTo("#cap039w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 64.73);
+    tl.fromTo("#cap040w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 64.88);
+    tl.fromTo("#cap040w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 65.28);
+    tl.fromTo("#cap040w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 65.72);
+    tl.fromTo("#cap041w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 66.00);
+    tl.fromTo("#cap041w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 67.08);
+    tl.fromTo("#cap042w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 67.36);
+    tl.fromTo("#cap042w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 67.56);
+    tl.fromTo("#cap042w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 67.80);
+    tl.fromTo("#cap043w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 68.48);
+    tl.fromTo("#cap043w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 68.84);
+    tl.fromTo("#cap043w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 69.44);
+    tl.fromTo("#cap044w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 69.64);
+    tl.fromTo("#cap045w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 70.88);
+    tl.fromTo("#cap045w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 71.08);
+    tl.fromTo("#cap045w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 71.60);
+    tl.fromTo("#cap046w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 72.68);
+    tl.fromTo("#cap046w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 73.76);
+    tl.fromTo("#cap046w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 74.24);
+    tl.fromTo("#cap046w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 74.36);
+    tl.fromTo("#cap047w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 74.80);
+    tl.fromTo("#cap047w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 75.40);
+    tl.fromTo("#cap047w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 76.00);
+    tl.fromTo("#cap048w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 76.40);
+    tl.fromTo("#cap048w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 76.65);
+    tl.fromTo("#cap049w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 76.80);
+    tl.fromTo("#cap049w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 77.28);
+    tl.fromTo("#cap049w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 77.60);
+    tl.fromTo("#cap049w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 78.00);
+    tl.fromTo("#cap050w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 78.20);
+    tl.fromTo("#cap050w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 78.64);
+    tl.fromTo("#cap051w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 78.88);
+    tl.fromTo("#cap051w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 79.84);
+    tl.fromTo("#cap052w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 80.16);
+    tl.fromTo("#cap052w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 80.88);
+    tl.fromTo("#cap052w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 81.48);
+    tl.fromTo("#cap053w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 81.80);
+    tl.fromTo("#cap053w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 82.24);
+    tl.fromTo("#cap053w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 82.44);
+    tl.fromTo("#cap054w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 84.00);
+    tl.fromTo("#cap054w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 84.24);
+    tl.fromTo("#cap055w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 84.52);
+    tl.fromTo("#cap055w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 84.60);
+    tl.fromTo("#cap055w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 84.96);
+    tl.fromTo("#cap055w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 85.24);
+    tl.fromTo("#cap056w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 85.80);
+    tl.fromTo("#cap056w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 86.24);
+    tl.fromTo("#cap056w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 86.96);
+    tl.fromTo("#cap057w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 87.32);
+    tl.fromTo("#cap057w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 87.76);
+    tl.fromTo("#cap057w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 88.32);
+    tl.fromTo("#cap058w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 88.48);
+    tl.fromTo("#cap058w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 89.04);
+    tl.fromTo("#cap059w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 89.36);
+    tl.fromTo("#cap059w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 90.52);
+    tl.fromTo("#cap060w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 92.04);
+    tl.fromTo("#cap060w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 92.24);
+    tl.fromTo("#cap061w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 92.44);
+    tl.fromTo("#cap061w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 93.40);
+    tl.fromTo("#cap061w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 93.72);
+    tl.fromTo("#cap062w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 93.92);
+    tl.fromTo("#cap062w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 94.32);
+    tl.fromTo("#cap062w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 94.48);
+    tl.fromTo("#cap062w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 94.81);
+    tl.fromTo("#cap063w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 94.96);
+    tl.fromTo("#cap063w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 95.16);
+    tl.fromTo("#cap063w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 95.44);
+    tl.fromTo("#cap064w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 95.80);
+    tl.fromTo("#cap064w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 95.88);
+    tl.fromTo("#cap064w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 96.16);
+    tl.fromTo("#cap064w3", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 96.40);
+    tl.fromTo("#cap065w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 96.80);
+    tl.fromTo("#cap065w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 97.00);
+    tl.fromTo("#cap066w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 98.08);
+    tl.fromTo("#cap066w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 98.48);
+    tl.fromTo("#cap066w2", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 98.64);
+    tl.fromTo("#cap067w0", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 98.88);
+    tl.fromTo("#cap067w1", {color:"#ffffff"}, {color:"#ffd9a0", duration:.08, ease:"none"}, 99.16);
+    window.__timelines["captions"] = tl;
+  </script>
+</template>

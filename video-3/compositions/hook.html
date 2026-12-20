@@ -1,0 +1,55 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; 
+  --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
+  --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
+ }
+
+  .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+          background: var(--paper); color: var(--red); border-radius: 999px;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
+          box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
+           text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
+           border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
+
+
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="hk-kick" class="clip card zone" data-start="0" data-duration="7.32" data-track-index="1" style="top:300px"><span class="kicker" id="hk-kick-t" style="color:var(--cream)">Dari sangkar Sungai Pahang</span></div>
+    <div id="hk1" class="clip card zone" data-start="0.15" data-duration="2.41" data-track-index="2" style="top:700px"><div id="hk1-t" class="retro" style="font-size:120px">PALING<br><em>FAVOURITE?</em></div></div>
+    <div id="hk2" class="clip card zone" data-start="2.66" data-duration="1.82" data-track-index="2" style="top:700px"><div id="hk2-t" class="retro" style="font-size:120px">TAKDE<br><em>TANDINGAN!</em></div></div>
+    <div id="hk3" class="clip card zone" data-start="4.58" data-duration="2.74" data-track-index="2" style="top:700px"><div id="hk3-t" class="retro" style="font-size:140px">MEMANG<br><em>WAJIB!</em></div></div>
+    <div id="ttl" class="clip card" data-start="7.32" data-duration="2.4" data-track-index="2" style="inset:0">
+      <div id="ttl-flash" style="position:absolute;inset:0;background:#fff8ec;opacity:0"></div>
+      <div id="ttl-wrap" class="zone" style="position:absolute;top:560px">
+        <img id="ttl-logo" src="assets/img/logo-pesta-ikan.png" style="width:780px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))" alt="Pesta Ikan Segar Sungai Pahang">
+        <div id="ttl-sub" class="kicker" style="margin-top:18px;color:var(--cream)">Menu ikan sungai &middot; Encik Razak</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#hk-kick-t", {opacity:0, y:-12}, {opacity:.95, y:0, duration:.8, ease:"expo.out"}, 0.05);
+    tl.fromTo("#hk1-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 0.15);
+    tl.to("#hk1-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 2.34);
+    tl.fromTo("#hk2-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 2.66);
+    tl.to("#hk2-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 4.26);
+    tl.fromTo("#hk3-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 4.58);
+    tl.to("#hk3-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 7.1);
+    tl.fromTo("#ttl-flash", {opacity:.85}, {opacity:0, duration:.35, ease:"power2.out"}, 7.32);
+    tl.fromTo("#ttl-logo", {opacity:0, scale:1.25, filter:"blur(16px) drop-shadow(0 24px 40px rgba(0,0,0,.45))"}, {opacity:1, scale:1, filter:"blur(0px) drop-shadow(0 24px 40px rgba(0,0,0,.45))", duration:.55, ease:"expo.out"}, 7.32);
+    tl.fromTo("#ttl-sub", {opacity:0, y:14}, {opacity:.95, y:0, duration:.5, ease:"power3.out"}, 7.62);
+    tl.to("#ttl-wrap", {opacity:0, scale:.94, filter:"blur(10px)", duration:.25, ease:"power3.in"}, 9.42);
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

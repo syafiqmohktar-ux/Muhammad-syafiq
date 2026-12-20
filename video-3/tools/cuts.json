@@ -1,0 +1,195 @@
+{
+ "hook": [
+  {
+   "src": "A",
+   "in": 119.3,
+   "out": 121.84,
+   "spk": "host",
+   "note": "apa paling favourite jenis masakan"
+  },
+  {
+   "src": "A",
+   "in": 129.4,
+   "out": 131.32,
+   "spk": "razak",
+   "note": "takde tandingan lah tempoyak"
+  },
+  {
+   "src": "A",
+   "in": 20.12,
+   "out": 22.96,
+   "spk": "razak",
+   "note": "Tempoyak tu memang wajib lah"
+  }
+ ],
+ "body": [
+  {
+   "src": "A",
+   "in": 2.96,
+   "out": 8.76,
+   "spk": "host",
+   "note": "Kita tahu di Pahang ni familiar dengan patin tempoyak lah"
+  },
+  {
+   "src": "A",
+   "in": 11.76,
+   "out": 14.7,
+   "spk": "host",
+   "note": "Apa menu yang abang akan buat dengan ikan-ikan macam ni?"
+  },
+  {
+   "src": "A",
+   "in": 18.0,
+   "out": 22.96,
+   "spk": "razak",
+   "note": "Biasa kalau saya suka pun, tempoyak tu memang wajib lah"
+  },
+  {
+   "src": "A",
+   "in": 22.96,
+   "out": 26.96,
+   "spk": "razak",
+   "note": "Lepas tu kita boleh goreng, goreng kunyit"
+  },
+  {
+   "src": "A",
+   "in": 29.4,
+   "out": 31.36,
+   "spk": "razak",
+   "note": "Setengah tu saya buat steam"
+  },
+  {
+   "src": "A",
+   "in": 33.12,
+   "out": 35.72,
+   "spk": "razak",
+   "note": "So steam tu"
+  },
+  {
+   "src": "A",
+   "in": 36.44,
+   "out": 42.24,
+   "spk": "razak",
+   "note": "lagi rasa isi ikan tu, dengan kombinasi kicap, dia akan lagi rasa lah"
+  },
+  {
+   "src": "A",
+   "in": 49.04,
+   "out": 51.24,
+   "spk": "host",
+   "note": "Ikan apa yang abang buat steam tu?"
+  },
+  {
+   "src": "A",
+   "in": 51.24,
+   "out": 55.2,
+   "spk": "razak",
+   "note": "Ikan biasanya yang buat steam tu, ikan kerai"
+  },
+  {
+   "src": "A",
+   "in": 57.8,
+   "out": 58.84,
+   "spk": "razak",
+   "note": "ikan bawang"
+  },
+  {
+   "src": "A",
+   "in": 59.56,
+   "out": 61.0,
+   "spk": "razak",
+   "note": "ikan yang macam patin buah"
+  },
+  {
+   "src": "A",
+   "in": 88.64,
+   "out": 92.48,
+   "spk": "host",
+   "note": "kalau dekat tempat saya, saya asal daripada Temerloh"
+  },
+  {
+   "src": "A",
+   "in": 94.8,
+   "out": 100.36,
+   "spk": "host",
+   "note": "dekat nenek saya dulu dia selalu buat bakar tawar, abang pernah makan tak?"
+  },
+  {
+   "src": "A",
+   "in": 100.52,
+   "out": 104.7,
+   "spk": "host",
+   "note": "bakar tawar pun rasa isi dia sedap, lagi autentik rasa dia"
+  },
+  {
+   "src": "A",
+   "in": 107.92,
+   "out": 109.4,
+   "spk": "host",
+   "note": "kita akan cicah dengan air asam"
+  },
+  {
+   "src": "A",
+   "in": 115.92,
+   "out": 122.8,
+   "spk": "host",
+   "note": "daripada banyak menu ni yang abang ceritakan tadi, apa paling favourite jenis masakan yang abang suka?"
+  },
+  {
+   "src": "A",
+   "in": 123.2,
+   "out": 125.72,
+   "spk": "razak",
+   "note": "memang favourite, memang tempoyak"
+  },
+  {
+   "src": "A",
+   "in": 127.6,
+   "out": 131.32,
+   "spk": "razak",
+   "note": "memang takde lawan, takde tandingan lah tempoyak"
+  },
+  {
+   "src": "A",
+   "in": 160.32,
+   "out": 162.52,
+   "spk": "host",
+   "note": "so abang berasal daripada Pekan"
+  },
+  {
+   "src": "A",
+   "in": 164.46,
+   "out": 172.12,
+   "spk": "host",
+   "note": "kan kita memang dah terkenal dengan masak tempoyak, adakah perbezaan masak tempoyak di Temerloh di Pekan ni?"
+  },
+  {
+   "src": "A",
+   "in": 174.0,
+   "out": 178.84,
+   "spk": "razak",
+   "note": "rasanya takde perbezaan, sama je, pakai tempoyak juga pakai timun"
+  },
+  {
+   "src": "A",
+   "in": 182.12,
+   "out": 186.76,
+   "spk": "host",
+   "note": "mungkin tempoyak daripada sini kaw sikit lah"
+  },
+  {
+   "src": "B",
+   "in": 0.0,
+   "out": 3.76,
+   "spk": "host",
+   "note": "outro: tak payah jauh-jauh ke Pekan"
+  },
+  {
+   "src": "B",
+   "in": 5.12,
+   "out": 10.28,
+   "spk": "host",
+   "note": "outro: korang boleh dapat di Banglo289"
+  }
+ ]
+}

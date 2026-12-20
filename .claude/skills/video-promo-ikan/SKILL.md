@@ -70,6 +70,8 @@ ffmpeg -i big_1920.mp4 -vf "fps=1/6,scale=384:-1,drawtext=text='%{pts\:hms}':x=6
 - B-roll (klip tanpa temubual): guna untuk title plate dan cutaway semasa audio temubual berjalan (`BROLL` dalam `video-2/tools/build.py`).
 - Kemudian snap ke titik senyap + grid frame (snap.py dalam video-2 juga elak audio berulang bila dua potongan bertindih):
   `python3 -I tools/snap.py tools <big.wav> <small.wav> tools/cuts.json`
+  Pembetulan tepi yang snap tak dapat (perkataan tersisa / terpotong): `tools/overrides.py` (lihat `video-3`).
+- Semak siapa bercakap pada wajah (crop muka) bila tak pasti: transkrip tak tahu pembicara.
 
 ### 5. Bina komposisi — `tools/build.py`
 `python3 tools/build.py` menjana `index.html` + `compositions/*.html`. Perkara yang perlu diubah untuk video baru:
