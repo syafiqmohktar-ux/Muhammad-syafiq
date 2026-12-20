@@ -1,0 +1,68 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; 
+  --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714;
+  --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
+  --font-serif: 'Playfair Display', serif;
+ }
+
+  .card { position: absolute; font-family: var(--font-body); }
+  .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
+          background: var(--paper); color: var(--red); border-radius: 999px;
+          font-family: var(--font-display); font-size: 28px; letter-spacing: .02em;
+          box-shadow: 0 10px 30px rgba(0,0,0,.28); }
+  .pill .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .92;
+           text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
+  .glass { background: rgba(20,18,16,.72); backdrop-filter: blur(18px); border-radius: 22px;
+           border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .22em; font-size: 28px;
+            text-transform: uppercase; color: var(--cream); opacity: .85; }
+
+
+  .statbox { right: 70px; top: 330px; width: 440px; text-align: center; }
+  .statn { font-size: 170px; }
+  .statl { margin-top: 14px; font-family: var(--font-display); font-size: 34px; color: var(--ink);
+           background: var(--paper); display: inline-block; padding: 8px 20px; border-radius: 8px; letter-spacing: .04em; }
+
+  </style>
+  <div id="root" data-composition-id="intro" data-width="1920" data-height="1080" data-layout-allow-overlap>
+    <div id="in-loc" class="clip card" data-start="0.3" data-duration="6.98" data-track-index="1" style="left:120px;bottom:120px">
+      <div id="in-loc-p" class="pill"><span class="dot"></span>SANGKAR IKAN &middot; PEKAN, PAHANG</div>
+      <div id="in-bang" class="pill" style="margin-left:14px;background:var(--red);color:var(--cream)">SUPPLIER BANGLO289</div>
+    </div>
+    <div id="in-lt" class="clip card" data-start="9.58" data-duration="3.78" data-track-index="1" style="left:120px;bottom:118px">
+      <div id="in-lt-bar" style="width:8px;height:118px;background:var(--cream);position:absolute;left:0;top:0;border-radius:4px"></div>
+      <div id="in-lt-name" style="margin-left:28px;font-family:var(--font-display);font-size:64px;color:var(--cream);line-height:1;text-shadow:4px 4px 0 var(--red)">ENCIK RAZAK</div>
+      <div id="in-lt-role" style="margin-left:28px;margin-top:12px;display:inline-block;padding:8px 16px;background:var(--green);color:var(--cream);font-weight:800;font-size:30px;border-radius:6px;letter-spacing:.04em">Penternak Ikan Sangkar &middot; Pekan</div>
+    </div>
+    <div id="in-25" class="clip card statbox" data-start="13.71" data-duration="5.64" data-track-index="2">
+      <div id="in-25-n" class="retro statn"><span id="in-25-v">25</span></div>
+      <div id="in-25-l" class="statl">TAHUN PENGALAMAN</div>
+    </div>
+    <div id="in-80" class="clip card statbox" data-start="20.35" data-duration="4.24" data-track-index="2">
+      <div id="in-80-n" class="retro statn">&plusmn;<span id="in-80-v">80</span></div>
+      <div id="in-80-l" class="statl">SANGKAR IKAN</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo("#in-loc-p", {opacity:0, x:-40}, {opacity:1, x:0, duration:.5, ease:"expo.out"}, 0.3);
+    tl.fromTo("#in-bang", {opacity:0, scale:.6}, {opacity:1, scale:1, duration:.45, ease:"back.out(1.6)"}, 5.68);
+    tl.to("#in-loc", {opacity:0, duration:.3, ease:"power2.in"}, 6.93);
+    tl.fromTo("#in-lt-bar", {scaleY:0, transformOrigin:"50% 100%"}, {scaleY:1, duration:.4, ease:"expo.out"}, 9.58);
+    tl.fromTo("#in-lt-name", {opacity:0, x:-30, filter:"blur(8px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.45, ease:"expo.out"}, 9.68);
+    tl.fromTo("#in-lt-role", {opacity:0, clipPath:"inset(0 100% 0 0)"}, {opacity:1, clipPath:"inset(0 0% 0 0)", duration:.5, ease:"power3.out"}, 9.93);
+    tl.to("#in-lt", {opacity:0, y:12, duration:.3, ease:"power2.in"}, 13.01);
+    tl.fromTo("#in-25-n", {opacity:0, scale:.5, rotation:-6}, {opacity:1, scale:1, rotation:0, duration:.55, ease:"back.out(1.7)"}, 13.76);
+    tl.fromTo("#in-25-v", {textContent:0}, {textContent:25, duration:.8, ease:"power2.out", snap:{textContent:1}}, 13.76);
+    tl.fromTo("#in-25-l", {opacity:0, y:16}, {opacity:1, y:0, duration:.4, ease:"power3.out"}, 13.96);
+    tl.to("#in-25", {opacity:0, scale:.92, filter:"blur(6px)", duration:.25, ease:"power3.in"}, 19.1);
+    tl.fromTo("#in-80-n", {opacity:0, scale:.5, rotation:-6}, {opacity:1, scale:1, rotation:0, duration:.55, ease:"back.out(1.7)"}, 20.4);
+    tl.fromTo("#in-80-v", {textContent:0}, {textContent:80, duration:.8, ease:"power2.out", snap:{textContent:1}}, 20.4);
+    tl.fromTo("#in-80-l", {opacity:0, y:16}, {opacity:1, y:0, duration:.4, ease:"power3.out"}, 20.6);
+    tl.to("#in-80", {opacity:0, scale:.92, filter:"blur(6px)", duration:.25, ease:"power3.in"}, 24.34);
+    window.__timelines["intro"] = tl;
+  </script>
+</template>

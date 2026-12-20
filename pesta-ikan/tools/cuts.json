@@ -1,0 +1,321 @@
+{
+ "hook": [
+  {
+   "src": "A",
+   "in": 162.08,
+   "out": 164.4,
+   "spk": "host",
+   "note": "Apa dia ikan yang rare?"
+  },
+  {
+   "src": "A",
+   "in": 173.76,
+   "out": 175.28,
+   "spk": "razak",
+   "note": "Itu memang susah nak dapat lah"
+  },
+  {
+   "src": "A",
+   "in": 149.92,
+   "out": 151.44,
+   "spk": "razak",
+   "note": "Ikan dia rasa manis"
+  }
+ ],
+ "body": [
+  {
+   "src": "A",
+   "in": 2.64,
+   "out": 4.96,
+   "spk": "host",
+   "note": "saya .. bersama saya hari ni"
+  },
+  {
+   "src": "A",
+   "in": 6.16,
+   "out": 10.36,
+   "spk": "host",
+   "note": "pengusaha sangkar di Pekan dan supplier kita di Banglo 289"
+  },
+  {
+   "src": "A",
+   "in": 11.16,
+   "out": 12.28,
+   "spk": "host",
+   "note": "Encik Razak"
+  },
+  {
+   "src": "A",
+   "in": 13.28,
+   "out": 14.8,
+   "spk": "host",
+   "note": "boleh perkenalkan diri Encik"
+  },
+  {
+   "src": "A",
+   "in": 14.72,
+   "out": 16.36,
+   "spk": "razak",
+   "note": "Saya Encik Razak"
+  },
+  {
+   "src": "A",
+   "in": 18.92,
+   "out": 20.88,
+   "spk": "razak",
+   "note": "Penternak ikan ni dah lama dah"
+  },
+  {
+   "src": "A",
+   "in": 21.2,
+   "out": 24.28,
+   "spk": "both",
+   "note": "dah berapa tahun? 25 tahun macam tu lah. 25 tahun?"
+  },
+  {
+   "src": "A",
+   "in": 26.72,
+   "out": 30.16,
+   "spk": "host",
+   "note": "sangkar yang ada di sini berapa banyak?"
+  },
+  {
+   "src": "A",
+   "in": 30.24,
+   "out": 33.36,
+   "spk": "razak",
+   "note": "lebih kurang 80 biji sangkar"
+  },
+  {
+   "src": "A",
+   "in": 33.64,
+   "out": 35.32,
+   "spk": "razak",
+   "note": "daripada sana sampai ke sini lah"
+  },
+  {
+   "src": "A",
+   "in": 36.08,
+   "out": 41.2,
+   "spk": "both",
+   "note": "ada lagi sangkar lain? seberang pulau sana, belah atas"
+  },
+  {
+   "src": "A",
+   "in": 45.6,
+   "out": 48.56,
+   "spk": "host",
+   "note": "lain sangkar lain lah ternaknya"
+  },
+  {
+   "src": "A",
+   "in": 51.68,
+   "out": 53.76,
+   "spk": "host",
+   "note": "yang belah sana tu ternak apa?"
+  },
+  {
+   "src": "A",
+   "in": 53.76,
+   "out": 56.84,
+   "spk": "razak",
+   "note": "itu semua sama je, patin buah"
+  },
+  {
+   "src": "A",
+   "in": 57.76,
+   "out": 61.64,
+   "spk": "razak",
+   "note": "jelawat, kerai, tapah, baung"
+  },
+  {
+   "src": "A",
+   "in": 61.92,
+   "out": 64.24,
+   "spk": "both",
+   "note": "kalau dekat sini? sama juga"
+  },
+  {
+   "src": "A",
+   "in": 64.88,
+   "out": 67.8,
+   "spk": "razak",
+   "note": "kita ada patin cuma ikut peringkat"
+  },
+  {
+   "src": "A",
+   "in": 77.56,
+   "out": 78.8,
+   "spk": "razak",
+   "note": "ikan lampam"
+  },
+  {
+   "src": "A",
+   "in": 80.16,
+   "out": 81.8,
+   "spk": "razak",
+   "note": "ikan tengalan pun ada"
+  },
+  {
+   "src": "A",
+   "in": 83.92,
+   "out": 86.08,
+   "spk": "host",
+   "note": "nak tanya lebih detail dengan Encik Razak"
+  },
+  {
+   "src": "A",
+   "in": 87.04,
+   "out": 88.08,
+   "spk": "host",
+   "note": "macam mana"
+  },
+  {
+   "src": "A",
+   "in": 88.72,
+   "out": 90.32,
+   "spk": "host",
+   "note": "perubahan untuk ikan ni?"
+  },
+  {
+   "src": "A",
+   "in": 90.32,
+   "out": 94.96,
+   "spk": "razak",
+   "note": "nampak mudah tapi agak susah jugalah"
+  },
+  {
+   "src": "A",
+   "in": 96.68,
+   "out": 106.32,
+   "spk": "razak",
+   "note": "air tak menentu, hujan air keruh, ikan mati"
+  },
+  {
+   "src": "A",
+   "in": 110.16,
+   "out": 111.76,
+   "spk": "host",
+   "note": "dari segi pemakanan macam mana?"
+  },
+  {
+   "src": "A",
+   "in": 111.88,
+   "out": 114.84,
+   "spk": "razak",
+   "note": "makan sehari dua kali"
+  },
+  {
+   "src": "A",
+   "in": 115.08,
+   "out": 119.08,
+   "spk": "both",
+   "note": "guna pelet apa? pelet .. dengan .."
+  },
+  {
+   "src": "A",
+   "in": 127.0,
+   "out": 130.6,
+   "spk": "host",
+   "note": "apa perbezaan dua jenis tadi?"
+  },
+  {
+   "src": "A",
+   "in": 133.36,
+   "out": 134.72,
+   "spk": "razak",
+   "note": "beza dia sama je"
+  },
+  {
+   "src": "A",
+   "in": 135.28,
+   "out": 140.28,
+   "spk": "razak",
+   "note": "protein sama, cuma cepat membesar"
+  },
+  {
+   "src": "A",
+   "in": 142.0,
+   "out": 145.36,
+   "spk": "host",
+   "note": "ada benefit kalau bagi makan pelet ni"
+  },
+  {
+   "src": "A",
+   "in": 149.12,
+   "out": 151.44,
+   "spk": "razak",
+   "note": "ikan dia sedap, rasa manis"
+  },
+  {
+   "src": "A",
+   "in": 152.96,
+   "out": 158.44,
+   "spk": "both",
+   "note": "pertumbuhan lagi sihat sebab boleh kawal. ya betul"
+  },
+  {
+   "src": "A",
+   "in": 159.16,
+   "out": 161.96,
+   "spk": "host",
+   "note": "kalau dalam sangkar Encik Razak ni"
+  },
+  {
+   "src": "A",
+   "in": 162.08,
+   "out": 166.16,
+   "spk": "host",
+   "note": "apa ikan yang rare? susah orang nak jumpa?"
+  },
+  {
+   "src": "A",
+   "in": 166.16,
+   "out": 169.16,
+   "spk": "razak",
+   "note": "ikan rare tu temoleh"
+  },
+  {
+   "src": "A",
+   "in": 169.56,
+   "out": 170.72,
+   "spk": "host",
+   "note": "temoleh"
+  },
+  {
+   "src": "A",
+   "in": 172.36,
+   "out": 173.28,
+   "spk": "razak",
+   "note": "tengalan"
+  },
+  {
+   "src": "A",
+   "in": 173.76,
+   "out": 178.48,
+   "spk": "both",
+   "note": "memang susah nak dapat. kerai susah ke? kerai pun susah"
+  },
+  {
+   "src": "A",
+   "in": 178.6,
+   "out": 179.84,
+   "spk": "razak",
+   "note": "ikut musim"
+  },
+  {
+   "src": "B",
+   "in": 0.0,
+   "out": 3.76,
+   "spk": "host",
+   "note": "tak payah datang jauh-jauh ke Pekan untuk ikan segar"
+  },
+  {
+   "src": "B",
+   "in": 5.12,
+   "out": 10.28,
+   "spk": "host",
+   "note": "korang boleh dapat di Banglo 289 + thumbs up"
+  }
+ ]
+}
