@@ -2,6 +2,13 @@
  "hook": [
   {
    "src": "A",
+   "in": 30.4,
+   "out": 31.76,
+   "spk": "host",
+   "note": "sampai sehingga dia boleh dijual?"
+  },
+  {
+   "src": "A",
    "in": 40.4,
    "out": 43.32,
    "spk": "razak",
@@ -13,13 +20,6 @@
    "out": 56.62,
    "spk": "razak",
    "note": "Sekilo ke atas"
-  },
-  {
-   "src": "A",
-   "in": 81.12,
-   "out": 83.12,
-   "spk": "razak",
-   "note": "Biasanya tempoyak je"
   }
  ],
  "body": [
@@ -57,27 +57,6 @@
    "out": 56.62,
    "spk": "razak",
    "note": "Sekilo ke atas"
-  },
-  {
-   "src": "A",
-   "in": 77.92,
-   "out": 80.64,
-   "spk": "razak",
-   "note": "(off-camera) Isi dia manis, masakan dia apa yang best?  [frame on Encik Razak listening]"
-  },
-  {
-   "src": "A",
-   "in": 81.12,
-   "out": 83.12,
-   "spk": "razak",
-   "note": "Biasanya tempoyak je"
-  },
-  {
-   "src": "A",
-   "in": 85.48,
-   "out": 86.76,
-   "spk": "both",
-   "note": "(both laugh)"
   },
   {
    "src": "B",

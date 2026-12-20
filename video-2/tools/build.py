@@ -181,7 +181,7 @@ h = [c for c in clips if c["kind"] == "hook"]
 bh = [f'    <div id="hk-kick" class="clip card zone" data-start="0" data-duration="{HOOK_END:.2f}" data-track-index="1" style="top:300px">'
       f'<span class="kicker" id="hk-kick-t" style="color:var(--cream)">Dari sangkar Sungai Pahang</span></div>']
 js = ['    tl.fromTo("#hk-kick-t", {opacity:0, y:-12}, {opacity:.95, y:0, duration:.8, ease:"expo.out"}, 0.05);']
-for k, (txt, c, sz) in enumerate(zip(["7&ndash;8<br><em>BULAN!</em>", "SEKILO<br><em>KE ATAS</em>", "MASAK<br><em>TEMPOYAK!</em>"], h, (170, 130, 120))):
+for k, (txt, c, sz) in enumerate(zip(["SAMPAI BOLEH<br><em>JUAL?</em>", "7&ndash;8<br><em>BULAN!</em>", "SEKILO<br><em>KE ATAS</em>"], h, (110, 170, 130))):
     ts = c["start"] + (0.15 if k == 0 else 0.1)
     end = c["start"] + c["dur"]
     hh, jj = bigword(f"hk{k+1}", txt, ts, end, s0, sz)
@@ -192,7 +192,7 @@ bh.append(f'''    <div id="ttl" class="clip card" data-start="{L(tt, s0)}" data-
       <div id="ttl-flash" style="position:absolute;inset:0;background:#fff8ec;opacity:0"></div>
       <div id="ttl-wrap" class="zone" style="position:absolute;top:560px">
         <img id="ttl-logo" src="assets/img/logo-pesta-ikan.png" style="width:780px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))" alt="Pesta Ikan Segar Sungai Pahang">
-        <div id="ttl-sub" class="kicker" style="margin-top:18px;color:var(--cream)">Dari benih ke pinggan &middot; Pekan</div>
+        <div id="ttl-sub" class="kicker" style="margin-top:18px;color:var(--cream)">Dari benih ke tuai &middot; Pekan</div>
       </div>
     </div>''')
 js += [f'    tl.fromTo("#ttl-flash", {{opacity:.85}}, {{opacity:0, duration:.35, ease:"power2.out"}}, {L(tt, s0)});',
@@ -268,42 +268,19 @@ add_sfx("sfx-q", "whoosh.mp3", t_benih - 0.1, 0.4)
 add_sfx("sfx-lt", "whoosh-short.mp3", t_raz - 0.12, 0.3)
 scenes.append(scene("process", s0, p_end - s0, "\n".join(bh), STAT_CSS, "\n".join(js)))
 
-# ================================================================= SIZE + COOKING
+# ================================================================= SIZE
 s0 = q(T("A", 53.92) - 0.05)
 t_size = T("A", 54.0)
 t_kilo = T("A", 55.40)
-k_end = T("A", 56.55)
-t_q = T("A", 78.14)
-t_best = T("A", 80.16)
-q_end = T("A", 80.62)
-t_tem = T("A", 82.04)
-m_end = T("A", 83.10)
-t_laugh_end = T("A", 86.74)
+k_hold = T("B", 1.10)  # the 1 kg stat stays up into the outro's first words
 bh, js = [], []
 for hh, jj in (
     bigword("sz-q", 'SAIZ<br><em>DIA?</em>', t_size, t_kilo, s0, 130),
-    stat("sz-kg", "03 &middot; TUAI", '1<small>KG</small>+', "SEKILO KE ATAS", t_kilo, t_q - 0.02),
-    bigword("mk-q", 'ISI <em>MANIS</em>&hellip;<br>MASAK APA<br><em>PALING BEST?</em>', t_q + 0.05, q_end, s0, 92),
+    stat("sz-kg", "03 &middot; TUAI", '1<small>KG</small>+', "SEKILO KE ATAS", t_kilo, k_hold),
 ):
     bh += hh; js += jj
-bh.append(f'''    <div id="mk-ans" class="clip card zone" data-start="{L(t_tem - 0.1, s0)}" data-duration="{round(t_laugh_end - t_tem - 0.05, 2)}" data-track-index="2" style="top:{Z_TOP - 80}px">
-      <div id="mk-stamp" class="stamp">TEMPOYAK!</div><br>
-      <div id="mk-chip" class="mchip">&#127858; Masak lemak tempoyak</div>
-    </div>''')
-js += [f'    tl.fromTo("#mk-stamp", {{opacity:0, scale:1.8, rotation:-8}}, {{opacity:1, scale:1, rotation:-4, duration:.35, ease:"back.out(2)"}}, {L(t_tem - 0.1, s0)});',
-       f'    tl.fromTo("#mk-chip", {{opacity:0, y:24}}, {{opacity:1, y:0, duration:.45, ease:"expo.out"}}, {L(t_tem + 0.35, s0)});',
-       f'    tl.to("#mk-ans", {{opacity:0, scale:.94, duration:.25, ease:"power3.in"}}, {L(t_laugh_end - 0.35, s0)});']
 add_sfx("sfx-sz", "whoosh-short.mp3", t_size - 0.06, 0.35)
-add_sfx("sfx-mkq", "whoosh.mp3", t_q - 0.02, 0.4)
-add_sfx("sfx-tem", "impact-bass-2.mp3", t_tem - 0.12, 0.35)
-add_sfx("sfx-tem-sp", "sparkle.mp3", t_tem + 0.3, 0.4)
-scenes.append(scene("cook", s0, t_laugh_end - s0, "\n".join(bh), STAT_CSS + """
-  .stamp { display: inline-block; font-family: var(--font-display); font-size: 110px; color: var(--red);
-           background: var(--paper); padding: 10px 34px; border: 6px solid var(--red); border-radius: 14px;
-           box-shadow: 0 16px 40px rgba(0,0,0,.35); }
-  .mchip { margin-top: 22px; display: inline-block; padding: 14px 28px; border-radius: 999px; background: var(--green);
-           font-family: var(--font-display); font-size: 40px; color: var(--cream); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
-""", "\n".join(js)))
+scenes.append(scene("size", s0, k_hold - s0, "\n".join(bh), STAT_CSS, "\n".join(js)))
 
 # ================================================================= OUTRO + PROMO END CARD
 b = [c for c in clips if c["src"] == "B"]
@@ -463,7 +440,7 @@ def frame_set(t_film, sc, sx, oy=0.3):
 
 
 # The off-camera question is quiet on the camera mic: play a compressed, lifted copy instead.
-QBOOST = {"src": "A", "in": 77.92, "file": "assets/audio/question-boost.m4a", "dur": 2.72}
+QBOOST = None  # e.g. {"src": "A", "in": 77.92, "file": "assets/audio/question-boost.m4a", "dur": 2.72}
 # B-roll cutaways (fish in the cage) laid over the interview while its sound keeps playing.
 BROLL = [(T("A", 27.30), T("A", 31.40), 1.0), (T("A", 34.40), T("A", 36.98), 6.0)]
 
@@ -472,7 +449,7 @@ k = 0
 for c in clips:
     g = GRADE_TITLE if c["kind"] == "title" else GRADE
     audio = 'muted' if c["kind"] == "title" else 'data-has-audio="true" data-volume="1" data-fade-in="0.03" data-fade-out="0.03"'
-    if c["src"] == QBOOST["src"] and abs(c["in"] - QBOOST["in"]) < 0.05:
+    if QBOOST and c["src"] == QBOOST["src"] and abs(c["in"] - QBOOST["in"]) < 0.05:
         audio = 'muted'
         extra_audio.append(f'      <audio id="qboost-{c["id"]}" class="clip" src="{QBOOST["file"]}" data-start="{c["start"]:.2f}" '
                            f'data-duration="{min(c["dur"], QBOOST["dur"]):.2f}" data-track-index="3" data-volume="1"></audio>')

@@ -25,15 +25,15 @@
 
   </style>
   <div id="root" data-composition-id="hook" data-width="1080" data-height="1920" data-layout-allow-overlap>
-    <div id="hk-kick" class="clip card zone" data-start="0" data-duration="6.16" data-track-index="1" style="top:300px"><span class="kicker" id="hk-kick-t" style="color:var(--cream)">Dari sangkar Sungai Pahang</span></div>
-    <div id="hk1" class="clip card zone" data-start="0.15" data-duration="2.77" data-track-index="2" style="top:700px"><div id="hk1-t" class="retro" style="font-size:170px">7&ndash;8<br><em>BULAN!</em></div></div>
-    <div id="hk2" class="clip card zone" data-start="3.02" data-duration="1.14" data-track-index="2" style="top:700px"><div id="hk2-t" class="retro" style="font-size:130px">SEKILO<br><em>KE ATAS</em></div></div>
-    <div id="hk3" class="clip card zone" data-start="4.26" data-duration="1.9" data-track-index="2" style="top:700px"><div id="hk3-t" class="retro" style="font-size:120px">MASAK<br><em>TEMPOYAK!</em></div></div>
-    <div id="ttl" class="clip card" data-start="6.16" data-duration="2.4" data-track-index="2" style="inset:0">
+    <div id="hk-kick" class="clip card zone" data-start="0" data-duration="5.52" data-track-index="1" style="top:300px"><span class="kicker" id="hk-kick-t" style="color:var(--cream)">Dari sangkar Sungai Pahang</span></div>
+    <div id="hk1" class="clip card zone" data-start="0.15" data-duration="1.21" data-track-index="2" style="top:700px"><div id="hk1-t" class="retro" style="font-size:110px">SAMPAI BOLEH<br><em>JUAL?</em></div></div>
+    <div id="hk2" class="clip card zone" data-start="1.46" data-duration="2.82" data-track-index="2" style="top:700px"><div id="hk2-t" class="retro" style="font-size:170px">7&ndash;8<br><em>BULAN!</em></div></div>
+    <div id="hk3" class="clip card zone" data-start="4.38" data-duration="1.14" data-track-index="2" style="top:700px"><div id="hk3-t" class="retro" style="font-size:130px">SEKILO<br><em>KE ATAS</em></div></div>
+    <div id="ttl" class="clip card" data-start="5.52" data-duration="2.4" data-track-index="2" style="inset:0">
       <div id="ttl-flash" style="position:absolute;inset:0;background:#fff8ec;opacity:0"></div>
       <div id="ttl-wrap" class="zone" style="position:absolute;top:560px">
         <img id="ttl-logo" src="assets/img/logo-pesta-ikan.png" style="width:780px;filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))" alt="Pesta Ikan Segar Sungai Pahang">
-        <div id="ttl-sub" class="kicker" style="margin-top:18px;color:var(--cream)">Dari benih ke pinggan &middot; Pekan</div>
+        <div id="ttl-sub" class="kicker" style="margin-top:18px;color:var(--cream)">Dari benih ke tuai &middot; Pekan</div>
       </div>
     </div>
   </div>
@@ -41,15 +41,15 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#hk-kick-t", {opacity:0, y:-12}, {opacity:.95, y:0, duration:.8, ease:"expo.out"}, 0.05);
     tl.fromTo("#hk1-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 0.15);
-    tl.to("#hk1-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 2.7);
-    tl.fromTo("#hk2-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 3.02);
-    tl.to("#hk2-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 3.94);
-    tl.fromTo("#hk3-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 4.26);
-    tl.to("#hk3-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 5.94);
-    tl.fromTo("#ttl-flash", {opacity:.85}, {opacity:0, duration:.35, ease:"power2.out"}, 6.16);
-    tl.fromTo("#ttl-logo", {opacity:0, scale:1.25, filter:"blur(16px) drop-shadow(0 24px 40px rgba(0,0,0,.45))"}, {opacity:1, scale:1, filter:"blur(0px) drop-shadow(0 24px 40px rgba(0,0,0,.45))", duration:.55, ease:"expo.out"}, 6.16);
-    tl.fromTo("#ttl-sub", {opacity:0, y:14}, {opacity:.95, y:0, duration:.5, ease:"power3.out"}, 6.46);
-    tl.to("#ttl-wrap", {opacity:0, scale:.94, filter:"blur(10px)", duration:.25, ease:"power3.in"}, 8.26);
+    tl.to("#hk1-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 1.14);
+    tl.fromTo("#hk2-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 1.46);
+    tl.to("#hk2-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 4.06);
+    tl.fromTo("#hk3-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 4.38);
+    tl.to("#hk3-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 5.3);
+    tl.fromTo("#ttl-flash", {opacity:.85}, {opacity:0, duration:.35, ease:"power2.out"}, 5.52);
+    tl.fromTo("#ttl-logo", {opacity:0, scale:1.25, filter:"blur(16px) drop-shadow(0 24px 40px rgba(0,0,0,.45))"}, {opacity:1, scale:1, filter:"blur(0px) drop-shadow(0 24px 40px rgba(0,0,0,.45))", duration:.55, ease:"expo.out"}, 5.52);
+    tl.fromTo("#ttl-sub", {opacity:0, y:14}, {opacity:.95, y:0, duration:.5, ease:"power3.out"}, 5.82);
+    tl.to("#ttl-wrap", {opacity:0, scale:.94, filter:"blur(10px)", duration:.25, ease:"power3.in"}, 7.62);
     window.__timelines["hook"] = tl;
   </script>
 </template>
