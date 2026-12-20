@@ -2,55 +2,61 @@
   <style>
     #root { position: absolute; inset: 0; 
   --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
-  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
   --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
  }
 
   .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
   .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
           background: var(--paper); color: var(--red); border-radius: 999px;
-          font-family: var(--font-display); font-size: 28px; letter-spacing: .02em;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
           box-shadow: 0 10px 30px rgba(0,0,0,.28); }
-  .pill .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); }
-  .retro { font-family: var(--font-display); color: var(--cream); line-height: .92;
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
            text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
-  .glass { background: rgba(20,18,16,.72); backdrop-filter: blur(18px); border-radius: 22px;
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
            border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
-  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .22em; font-size: 28px;
-            text-transform: uppercase; color: var(--cream); opacity: .85; }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
 
 
-  .fish { display: flex; align-items: center; gap: 16px; padding: 10px 0; font-family: var(--font-display);
-          font-size: 40px; color: var(--paper); border-bottom: 1px solid rgba(244,223,192,.12); }
-  .fdot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); box-shadow: 0 0 0 4px rgba(46,91,68,.35); }
+  .chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
+  .chip { display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px;
+          background: rgba(20,18,16,.78); border: 2px solid rgba(244,223,192,.25);
+          font-family: var(--font-display); font-size: 38px; color: var(--paper); box-shadow: 0 10px 24px rgba(0,0,0,.3); }
+  .fdot { width: 14px; height: 14px; border-radius: 50%; background: #5fae84; }
 
   </style>
-  <div id="root" data-composition-id="fish" data-width="1920" data-height="1080" data-layout-allow-overlap>
-    <div id="fs-panel" class="clip card glass" data-start="0.15" data-duration="15.95" data-track-index="1" style="right:110px;top:240px;width:400px;padding:30px 30px 18px">
-      <div id="fs-head" class="kicker" style="color:#ffd9a0">Ikan di sangkar</div>
-      <div id="fs-rule" style="height:3px;background:var(--red);margin:14px 0 8px;border-radius:2px"></div>
-      <div id="fs-1" class="fish"><span class="fdot"></span><span>Patin Buah</span></div>
-      <div id="fs-2" class="fish"><span class="fdot"></span><span>Jelawat</span></div>
-      <div id="fs-3" class="fish"><span class="fdot"></span><span>Kerai</span></div>
-      <div id="fs-4" class="fish"><span class="fdot"></span><span>Tapah</span></div>
-      <div id="fs-5" class="fish"><span class="fdot"></span><span>Baung</span></div>
-      <div id="fs-6" class="fish"><span class="fdot"></span><span>Lampam</span></div>
-      <div id="fs-7" class="fish"><span class="fdot"></span><span>Tengalan</span></div>
+  <div id="root" data-composition-id="fish" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="fs-panel" class="clip card zone" data-start="0.15" data-duration="15.95" data-track-index="1" style="top:820px">
+      <div id="fs-head" class="kicker" style="color:var(--cream);text-shadow:0 2px 12px rgba(0,0,0,.6)">Ikan di sangkar</div>
+      <div id="fs-rule" class="rule" style="width:180px"></div>
+      <div class="chips">
+        <div id="fs-1" class="chip"><span class="fdot"></span>Patin Buah</div>
+        <div id="fs-2" class="chip"><span class="fdot"></span>Jelawat</div>
+        <div id="fs-3" class="chip"><span class="fdot"></span>Kerai</div>
+        <div id="fs-4" class="chip"><span class="fdot"></span>Tapah</div>
+        <div id="fs-5" class="chip"><span class="fdot"></span>Baung</div>
+        <div id="fs-6" class="chip"><span class="fdot"></span>Lampam</div>
+        <div id="fs-7" class="chip"><span class="fdot"></span>Tengalan</div>
+      </div>
     </div>
   </div>
   <script>
     const tl = gsap.timeline({ paused: true });
-    tl.fromTo("#fs-panel", {opacity:0, x:60}, {opacity:1, x:0, duration:.55, ease:"expo.out"}, 0.15);
-    tl.fromTo("#fs-rule", {scaleX:0, transformOrigin:"0 50%"}, {scaleX:1, duration:.5, ease:"power3.out"}, 0.35);
-    tl.fromTo("#fs-1", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 1.88);
-    tl.fromTo("#fs-2", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 3.32);
-    tl.fromTo("#fs-3", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 3.84);
-    tl.fromTo("#fs-4", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 5.64);
-    tl.fromTo("#fs-5", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 6.44);
-    tl.fromTo("#fs-6", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 12.68);
-    tl.fromTo("#fs-7", {opacity:0, x:40, filter:"blur(6px)"}, {opacity:1, x:0, filter:"blur(0px)", duration:.35, ease:"expo.out"}, 14.16);
-    tl.to("#fs-panel", {opacity:0, x:40, duration:.3, ease:"power3.in"}, 15.75);
+    tl.fromTo("#fs-head", {opacity:0, y:20}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 0.15);
+    tl.fromTo("#fs-rule", {scaleX:0}, {scaleX:1, duration:.5, ease:"power3.out"}, 0.35);
+    tl.fromTo("#fs-1", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 1.88);
+    tl.fromTo("#fs-2", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 3.32);
+    tl.fromTo("#fs-3", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 3.84);
+    tl.fromTo("#fs-4", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 5.64);
+    tl.fromTo("#fs-5", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 6.44);
+    tl.fromTo("#fs-6", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 12.68);
+    tl.fromTo("#fs-7", {opacity:0, scale:.5, y:20}, {opacity:1, scale:1, y:0, duration:.4, ease:"back.out(1.8)"}, 14.16);
+    tl.to("#fs-panel", {opacity:0, y:20, duration:.3, ease:"power3.in"}, 15.75);
     window.__timelines["fish"] = tl;
   </script>
 </template>

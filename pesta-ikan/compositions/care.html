@@ -2,58 +2,59 @@
   <style>
     #root { position: absolute; inset: 0; 
   --red: #a3201f; --red-deep: #7d1517; --green: #2e5b44; --green-deep: #1f3f2f;
-  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714;
+  --cream: #f4dfc0; --paper: #fbf1e1; --ink: #1b1714; --hi: #ffd9a0;
   --font-display: 'Archivo Black', sans-serif; --font-body: 'Inter', sans-serif;
-  --font-serif: 'Playfair Display', serif;
  }
 
   .card { position: absolute; font-family: var(--font-body); }
+  .zone { left: 120px; right: 180px; text-align: center; }   /* inside the 9:16 safe band */
   .pill { display: inline-flex; align-items: center; gap: 14px; padding: 14px 26px 14px 20px;
           background: var(--paper); color: var(--red); border-radius: 999px;
-          font-family: var(--font-display); font-size: 28px; letter-spacing: .02em;
+          font-family: var(--font-display); font-size: 32px; letter-spacing: .02em;
           box-shadow: 0 10px 30px rgba(0,0,0,.28); }
-  .pill .dot { width: 14px; height: 14px; border-radius: 50%; background: var(--green); }
-  .retro { font-family: var(--font-display); color: var(--cream); line-height: .92;
+  .pill .dot { width: 16px; height: 16px; border-radius: 50%; background: var(--green); }
+  .retro { font-family: var(--font-display); color: var(--cream); line-height: .95;
            text-shadow: 5px 5px 0 var(--red), 10px 10px 0 rgba(0,0,0,.25); }
-  .glass { background: rgba(20,18,16,.72); backdrop-filter: blur(18px); border-radius: 22px;
+  .retro em { font-style: normal; color: var(--hi); }
+  .glass { background: rgba(20,18,16,.74); backdrop-filter: blur(18px); border-radius: 26px;
            border: 1px solid rgba(244,223,192,.18); box-shadow: 0 18px 50px rgba(0,0,0,.35); }
-  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .22em; font-size: 28px;
-            text-transform: uppercase; color: var(--cream); opacity: .85; }
+  .kicker { font-family: var(--font-body); font-weight: 900; letter-spacing: .16em; font-size: 30px;
+            text-transform: uppercase; color: var(--hi); }
+  .rule { height: 4px; background: var(--red); margin: 14px auto 10px; border-radius: 2px; width: 100%; }
 
 
-  .listc { right: 100px; width: 440px; padding: 30px 32px 20px; }
-  .row { display: flex; align-items: baseline; gap: 18px; padding: 12px 0; font-family: var(--font-display);
-         font-size: 36px; color: var(--paper); border-bottom: 1px solid rgba(244,223,192,.12); }
-  .row .num { font-family: var(--font-body); font-weight: 900; font-size: 28px; color: #ffd9a0; letter-spacing: .1em; }
-  .bigw { left: 0; right: 0; text-align: center; }
-  .bigw em { font-style: normal; color: #ffd9a0; }
+  .listc { left: 120px; right: 180px; padding: 26px 34px 16px; text-align: left; }
+  .listc .kicker { text-align: center; }
+  .row { display: flex; align-items: baseline; gap: 18px; padding: 10px 0; font-family: var(--font-display);
+         font-size: 40px; color: var(--paper); border-bottom: 1px solid rgba(244,223,192,.12); }
+  .row .num { font-family: var(--font-body); font-weight: 900; font-size: 28px; color: var(--hi); letter-spacing: .1em; }
 
   </style>
-  <div id="root" data-composition-id="care" data-width="1920" data-height="1080" data-layout-allow-overlap>
-    <div id="cr-susah" class="clip card bigw" data-start="5.33" data-duration="1.53" data-track-index="2" style="top:650px"><div id="cr-susah-t" class="retro" style="font-size:118px">NAMPAK MUDAH,<br>TAPI <em>SUSAH!</em></div></div>
-    <div id="cr-air" class="clip card glass listc" data-start="6.47" data-duration="10.69" data-track-index="1" style="top:250px">
-      <div id="cr-air-h" class="kicker" style="color:#ffd9a0">Cabaran #1 &middot; Air</div>
-      <div id="cr-air-r" style="height:3px;background:var(--red);margin:14px 0 6px;border-radius:2px"></div>
+  <div id="root" data-composition-id="care" data-width="1080" data-height="1920" data-layout-allow-overlap>
+    <div id="cr-susah" class="clip card zone" data-start="5.33" data-duration="1.53" data-track-index="2" style="top:700px"><div id="cr-susah-t" class="retro" style="font-size:80px">NAMPAK MUDAH,<br>TAPI <em>SUSAH!</em></div></div>
+    <div id="cr-air" class="clip card glass listc" data-start="6.47" data-duration="10.69" data-track-index="1" style="top:820px">
+      <div id="cr-air-h" class="kicker">Cabaran &middot; Air</div>
+      <div id="cr-air-r" class="rule"></div>
       <div id="cr-air-1" class="row"><span class="num">01</span><span>Air tak menentu</span></div>
       <div id="cr-air-2" class="row"><span class="num">02</span><span>Hujan &rarr; air keruh</span></div>
       <div id="cr-air-3" class="row"><span class="num">03</span><span>Risiko ikan mati</span></div>
     </div>
-    <div id="cr-feed" class="clip card glass listc" data-start="17.26" data-duration="7.22" data-track-index="1" style="top:250px">
-      <div id="cr-feed-h" class="kicker" style="color:#ffd9a0">Pemakanan</div>
-      <div id="cr-feed-r" style="height:3px;background:var(--red);margin:14px 0 6px;border-radius:2px"></div>
+    <div id="cr-feed" class="clip card glass listc" data-start="17.26" data-duration="7.22" data-track-index="1" style="top:820px">
+      <div id="cr-feed-h" class="kicker">Pemakanan</div>
+      <div id="cr-feed-r" class="rule"></div>
       <div id="cr-feed-1" class="row"><span class="num">01</span><span>2&times; sehari</span></div>
       <div id="cr-feed-2" class="row"><span class="num">02</span><span>Pagi &amp; malam</span></div>
     </div>
-    <div id="cr-pel" class="clip card glass listc" data-start="30.18" data-duration="4.78" data-track-index="1" style="top:250px">
-      <div id="cr-pel-h" class="kicker" style="color:#ffd9a0">Kesan pelet</div>
-      <div id="cr-pel-r" style="height:3px;background:var(--red);margin:14px 0 6px;border-radius:2px"></div>
+    <div id="cr-pel" class="clip card glass listc" data-start="30.18" data-duration="4.78" data-track-index="1" style="top:820px">
+      <div id="cr-pel-h" class="kicker">Kesan pelet</div>
+      <div id="cr-pel-r" class="rule"></div>
       <div id="cr-pel-1" class="row"><span class="num">01</span><span>Protein seimbang</span></div>
       <div id="cr-pel-2" class="row"><span class="num">02</span><span>Cepat membesar</span></div>
     </div>
-    <div id="cr-manis" class="clip card bigw" data-start="38.3" data-duration="2.07" data-track-index="2" style="top:730px"><div id="cr-manis-t" class="retro" style="font-size:150px">SEDAP &amp; <em>MANIS</em></div></div>
-    <div id="cr-sihat" class="clip card glass listc" data-start="41.14" data-duration="5.12" data-track-index="1" style="top:250px">
-      <div id="cr-sihat-h" class="kicker" style="color:#ffd9a0">Kenapa pelet</div>
-      <div id="cr-sihat-r" style="height:3px;background:var(--red);margin:14px 0 6px;border-radius:2px"></div>
+    <div id="cr-manis" class="clip card zone" data-start="38.3" data-duration="2.07" data-track-index="2" style="top:700px"><div id="cr-manis-t" class="retro" style="font-size:130px">SEDAP &amp;<br><em>MANIS</em></div></div>
+    <div id="cr-sihat" class="clip card glass listc" data-start="41.14" data-duration="5.12" data-track-index="1" style="top:820px">
+      <div id="cr-sihat-h" class="kicker">Kenapa pelet</div>
+      <div id="cr-sihat-r" class="rule"></div>
       <div id="cr-sihat-1" class="row"><span class="num">01</span><span>Tumbesaran lebih sihat</span></div>
       <div id="cr-sihat-2" class="row"><span class="num">02</span><span>Pemakanan terkawal</span></div>
     </div>
@@ -62,29 +63,29 @@
     const tl = gsap.timeline({ paused: true });
     tl.fromTo("#cr-susah-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 5.33);
     tl.to("#cr-susah-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 6.64);
-    tl.fromTo("#cr-air", {opacity:0, x:60}, {opacity:1, x:0, duration:.5, ease:"expo.out"}, 6.47);
-    tl.fromTo("#cr-air-r", {scaleX:0, transformOrigin:"0 50%"}, {scaleX:1, duration:.45, ease:"power3.out"}, 6.67);
+    tl.fromTo("#cr-air", {opacity:0, y:40}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 6.47);
+    tl.fromTo("#cr-air-r", {scaleX:0}, {scaleX:1, duration:.45, ease:"power3.out"}, 6.67);
     tl.fromTo("#cr-air-1", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 6.72);
     tl.fromTo("#cr-air-2", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 11.04);
     tl.fromTo("#cr-air-3", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 15.6);
-    tl.to("#cr-air", {opacity:0, x:40, duration:.3, ease:"power3.in"}, 16.84);
-    tl.fromTo("#cr-feed", {opacity:0, x:60}, {opacity:1, x:0, duration:.5, ease:"expo.out"}, 17.26);
-    tl.fromTo("#cr-feed-r", {scaleX:0, transformOrigin:"0 50%"}, {scaleX:1, duration:.45, ease:"power3.out"}, 17.46);
+    tl.to("#cr-air", {opacity:0, y:30, duration:.3, ease:"power3.in"}, 16.84);
+    tl.fromTo("#cr-feed", {opacity:0, y:40}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 17.26);
+    tl.fromTo("#cr-feed-r", {scaleX:0}, {scaleX:1, duration:.45, ease:"power3.out"}, 17.46);
     tl.fromTo("#cr-feed-1", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 20.0);
     tl.fromTo("#cr-feed-2", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 20.7);
-    tl.to("#cr-feed", {opacity:0, x:40, duration:.3, ease:"power3.in"}, 24.16);
-    tl.fromTo("#cr-pel", {opacity:0, x:60}, {opacity:1, x:0, duration:.5, ease:"expo.out"}, 30.18);
-    tl.fromTo("#cr-pel-r", {scaleX:0, transformOrigin:"0 50%"}, {scaleX:1, duration:.45, ease:"power3.out"}, 30.38);
+    tl.to("#cr-feed", {opacity:0, y:30, duration:.3, ease:"power3.in"}, 24.16);
+    tl.fromTo("#cr-pel", {opacity:0, y:40}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 30.18);
+    tl.fromTo("#cr-pel-r", {scaleX:0}, {scaleX:1, duration:.45, ease:"power3.out"}, 30.38);
     tl.fromTo("#cr-pel-1", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 30.48);
     tl.fromTo("#cr-pel-2", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 34.12);
-    tl.to("#cr-pel", {opacity:0, x:40, duration:.3, ease:"power3.in"}, 34.64);
+    tl.to("#cr-pel", {opacity:0, y:30, duration:.3, ease:"power3.in"}, 34.64);
     tl.fromTo("#cr-manis-t", {opacity:0, scale:1.3, filter:"blur(12px)"}, {opacity:1, scale:1, filter:"blur(0px)", duration:.32, ease:"expo.out"}, 38.3);
     tl.to("#cr-manis-t", {opacity:0, filter:"blur(8px)", duration:.18, ease:"power3.in"}, 40.15);
-    tl.fromTo("#cr-sihat", {opacity:0, x:60}, {opacity:1, x:0, duration:.5, ease:"expo.out"}, 41.14);
-    tl.fromTo("#cr-sihat-r", {scaleX:0, transformOrigin:"0 50%"}, {scaleX:1, duration:.45, ease:"power3.out"}, 41.34);
+    tl.fromTo("#cr-sihat", {opacity:0, y:40}, {opacity:1, y:0, duration:.5, ease:"expo.out"}, 41.14);
+    tl.fromTo("#cr-sihat-r", {scaleX:0}, {scaleX:1, duration:.45, ease:"power3.out"}, 41.34);
     tl.fromTo("#cr-sihat-1", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 41.44);
     tl.fromTo("#cr-sihat-2", {opacity:0, y:18, filter:"blur(6px)"}, {opacity:1, y:0, filter:"blur(0px)", duration:.4, ease:"expo.out"}, 44.08);
-    tl.to("#cr-sihat", {opacity:0, x:40, duration:.3, ease:"power3.in"}, 45.94);
+    tl.to("#cr-sihat", {opacity:0, y:30, duration:.3, ease:"power3.in"}, 45.94);
     window.__timelines["care"] = tl;
   </script>
 </template>

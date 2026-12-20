@@ -1,5 +1,12 @@
 # Nota edit — Pesta Ikan Segar Sungai Pahang
 
+**Format sekarang: 9:16 (1080×1920)** dengan subtitle BM. Versi 16:9 asal boleh dijana semula dengan `python3 tools/build_landscape.py` (perlu proxy 1080p).
+
+## Subtitle
+- Dijana dari transcript Whisper (`transcript/*.json`), 3–5 perkataan sebaris, perkataan menyala ikut sebutan.
+- Pembetulan ejaan: Bangalore → Banglo289, Pertenak → Penternak, sangka → sangkar, sari → sehari, tenggalan/tinggalan → tengalan, jelawa → jelawat.
+- **Perlu semak:** nama hos ditulis "Syedmon" (ikut bunyi), jenama pelet ditulis "Cargill" dan "TP" (ikut bunyi "kagil", "teepee"). Ubah dalam `FIX` di `tools/build.py`.
+
 Panjang asal: 3:07 (interview) + 0:10 (outro). Selepas edit: **2:17** (hook 0:05, title 0:02, isi 2:05, end card 0:05).
 
 ## Apa yang dibuang
@@ -66,4 +73,4 @@ Fail: `transcript/interview.json`, `transcript/outro.json` (word-level).
 ## Untuk ubah suai
 - Ubah potongan: edit `tools/edl.py` → `python3 tools/snap.py tools <interview.wav> <outro.wav> tools/cuts.json` → `python3 tools/build.py`
 - Atau edit terus dalam HyperFrames Studio (`npx hyperframes preview`). Tarikh/lokasi end card ialah variables (`eventDate`, `venue`, `cta`).
-- Footage tidak di-commit (besar). Letak proxy 1080p H.264 25fps di `assets/footage/interview.mp4` dan `assets/footage/outro.mp4`.
+- Footage tidak di-commit (besar). Letak proxy 1440p H.264 25fps (dari fail 4K) di `assets/footage/interview.mp4` dan `assets/footage/outro.mp4`.
