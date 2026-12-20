@@ -106,3 +106,39 @@ Pesta Ikan Segar Sungai Pahang 🐟 Baung, jelawat, lampam, tengalan, patin buah
 
 Takyoh susoh payoh ngail, moh ke kedai koi! 🎣
 *Tertakluk T&C
+
+## TikTok
+
+Caption pendek lebih berkesan di TikTok. Masukkan kata kunci yang orang cari (ikan sungai, makan KL, lucky draw) kerana TikTok kini berfungsi seperti enjin carian.
+
+**Pilihan A (pendek & padu):**
+
+Belanja RM100 boleh menang MOTOR?! 🛵😱 Ikan sungai segar terus dari Pahang, wajib cuba ikan kerai goreng 🐟🔥 📅 25–27 Dis 2026 📍 Banglo289, Jalan Raja Chulan KL. Tag geng kaki ikan! 👇
+
+#PestaIkanSegar #Banglo289 #IkanSungaiPahang #MakanKL #LuckyDraw #fyp
+
+**Pilihan B (lebih lengkap):**
+
+POV: Kau beli ikan, balik bawa MOTOR 🛵😂
+
+Pesta Ikan Segar Sungai Pahang 🐟
+✅ Baung, jelawat, lampam, tengalan, patin buah
+✅ Wajib cuba: IKAN KERAI GORENG 🤤
+🎟️ RM100 = 1 kupon | RM200 = 2 kupon
+🏆 Hadiah utama: MOTOR!
+
+📅 25 – 27 Disember 2026
+📍 Banglo289, Jalan Raja Chulan, KL
+
+Takyoh susoh payoh ngail, moh ke kedai koi! 🎣
+*Tertakluk T&C
+
+#PestaIkanSegar #Banglo289 #IkanSungai #MakanKL #KLFoodie #CabutanBertuah #fypmalaysia
+
+**Teks atas video / cover (pilihan):** BELANJA RM100 = MENANG MOTOR?! 🛵
+
+**Tips TikTok:**
+- Pilih frame "MENANG MOTOR?!" (sekitar saat ke-1 hingga ke-2) sebagai cover, atau guna thumbnail-9x16.png.
+- Tambah bunyi trending dengan kelantangan rendah (5–10%) supaya suara presenter masih jelas.
+- Tambah lokasi "Banglo289" pada post supaya muncul dalam carian tempat.
+- Pin komen: "Siapa nak ikut? Tag kawan yang kaki ikan 🐟👇"
