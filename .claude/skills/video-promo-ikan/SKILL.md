@@ -106,7 +106,7 @@ Semak: tempoh, 1080×1920, kekuatan bunyi (~−15 LUFS, puncak −1 dBTP), dan b
 diwarnakan dengan ffmpeg `eq`, latar langit kabur di atas, logo, kicker, hook besar ("IKAN RARE?"),
 pil tarikh merah dan nama tempat. Kandungan penting dalam y 240–1680 (potongan grid Instagram).
 ```bash
-node tools/thumbnail_shot.js $PWD/thumbnail/thumbnail.html $PWD/thumbnail/THUMBNAIL-1080x1920.jpg 1
+node tools/thumbnail_shot.cjs $PWD/thumbnail/thumbnail.html $PWD/thumbnail/THUMBNAIL-1080x1920.jpg 1
 ```
 
 ### 9. Caption & hashtag — `SOCIAL-CAPTIONS.md`

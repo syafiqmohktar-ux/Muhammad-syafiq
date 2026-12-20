@@ -1,4 +1,4 @@
-// Screenshot thumbnail/thumbnail.html to a JPG: node thumbnail_shot.js <abs html> <abs out.jpg> 1
+// Screenshot thumbnail/thumbnail.html to a JPG: node thumbnail_shot.cjs <abs html> <abs out.jpg> 1
 const { chromium } = require('playwright');
 (async () => {
   const [src, out, scale] = process.argv.slice(2);
