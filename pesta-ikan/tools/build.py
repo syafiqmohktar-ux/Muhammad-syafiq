@@ -502,7 +502,7 @@ for gi, g in enumerate(groups):
     for k, w in enumerate(g):
         cap_js.append(f'    tl.fromTo("#{gid}w{k}", {{color:"#ffffff"}}, {{color:"#ffd9a0", duration:.08, ease:"none"}}, {min(max(w["s"], g0), g1 - 0.1):.2f});')
 scenes.append(scene("captions", 0, TOTAL, "\n".join(cap_html), """
-  .cap { position: absolute; left: 120px; right: 180px; bottom: 690px; text-align: center; }
+  .cap { position: absolute; left: 120px; right: 180px; bottom: 470px; text-align: center; }
   .capbox { display: inline-block; padding: 10px 22px 12px; border-radius: 16px; background: rgba(0,0,0,.38);
             font-family: var(--font-display); font-size: 54px; line-height: 1.12; color: #fff;
             text-shadow: 0 3px 0 rgba(0,0,0,.55); }
