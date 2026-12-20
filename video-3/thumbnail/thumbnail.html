@@ -2,37 +2,37 @@
 <html lang="ms">
 <head>
 <meta charset="utf-8">
-<title>Thumbnail: Ikan sangkar Pekan, 7–8 bulan</title>
+<title>Thumbnail: Menu ikan sungai, tempoyak takde tandingan</title>
 <style>
   @font-face { font-family: 'Archivo Black'; src: url(74d26c651ee9.woff2) format('woff2'); }
   @font-face { font-family: 'Archivo Black'; src: url(95892f445788.woff2) format('woff2'); }
   * { margin: 0; padding: 0; box-sizing: border-box; }
   html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1414; }
   .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Archivo Black', sans-serif; }
-  /* fish in the cage behind the title */
-  .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1000px;
-        background: url(broll.jpg) 50% 40% / 2200px auto; filter: brightness(.55) saturate(1.05); }
-  .photo { position: absolute; left: -648px; top: 600px; width: 2400px; height: 1350px;
+  /* sky from the same frame, blurred, behind the title */
+  .bg { position: absolute; left: -60px; top: -60px; width: 1200px; height: 1100px;
+        background: url(frame.jpg) 50% 0 / 6000px auto; filter: blur(22px) brightness(.7); }
+  .photo { position: absolute; left: -310px; top: 900px; width: 1780px; height: 1002px;
            background: url(frame.jpg) center / cover;
-           -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 240px);
-                   mask-image: linear-gradient(to bottom, transparent 0, #000 240px); }
+           -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 200px);
+                   mask-image: linear-gradient(to bottom, transparent 0, #000 200px); }
+  .base { position: absolute; left: 0; right: 0; top: 1890px; height: 30px; background: #0d1414; }
   .shade { position: absolute; inset: 0;
-           background: linear-gradient(to bottom, rgba(8,14,14,.55) 0%, rgba(8,14,14,.15) 40%, rgba(0,0,0,0) 55%, rgba(0,0,0,0) 72%, rgba(8,10,10,.82) 100%); }
-  .logo { position: absolute; left: 50%; top: 100px; width: 430px; transform: translateX(-50%) rotate(-3deg);
+           background: linear-gradient(to bottom, rgba(8,14,14,.6) 0%, rgba(8,14,14,.2) 40%, rgba(0,0,0,0) 56%, rgba(0,0,0,0) 72%, rgba(8,10,10,.85) 100%); }
+  .logo { position: absolute; left: 50%; top: 90px; width: 400px; transform: translateX(-50%) rotate(-3deg);
           filter: drop-shadow(0 10px 22px rgba(0,0,0,.5)); }
-  .kicker { position: absolute; left: 0; right: 0; top: 375px; text-align: center; color: #ffd9a0;
-            font-size: 44px; letter-spacing: 3px; text-shadow: 0 4px 14px rgba(0,0,0,.6); }
-  .hook { position: absolute; left: 0; right: 0; top: 440px; text-align: center; color: #fff;
-          font-size: 190px; line-height: .9; letter-spacing: -2px;
-          text-shadow: 0 8px 0 #b8322a, 0 18px 40px rgba(0,0,0,.55); }
-  .hook .u { display: block; font-size: 120px; color: #ffd9a0; }
-  .sub { position: absolute; left: 50%; transform: translateX(-50%) rotate(-2deg); top: 745px; white-space: nowrap;
-         background: #2e5b44; color: #f4dfc0; font-size: 50px; padding: 12px 30px 16px; border-radius: 14px;
-         box-shadow: 0 12px 30px rgba(0,0,0,.4); }
-  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 1480px; white-space: nowrap;
+  .kicker { position: absolute; left: 0; right: 0; top: 345px; text-align: center; color: #ffd9a0;
+            font-size: 42px; letter-spacing: 3px; text-shadow: 0 4px 14px rgba(0,0,0,.6); }
+  .stamp { position: absolute; left: 50%; top: 420px; transform: translateX(-50%) rotate(-4deg);
+           font-size: 140px; color: #a3201f; background: #fbf1e1; padding: 6px 40px 14px;
+           border: 8px solid #a3201f; border-radius: 18px; box-shadow: 0 18px 44px rgba(0,0,0,.45); white-space: nowrap; }
+  .hook { position: absolute; left: 0; right: 0; top: 650px; text-align: center; color: #fff;
+          font-size: 104px; line-height: .95; text-shadow: 0 7px 0 #b8322a, 0 16px 36px rgba(0,0,0,.55); }
+  .hook em { font-style: normal; color: #ffd9a0; }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 1500px; white-space: nowrap;
           background: #b8322a; color: #fff; font-size: 58px; padding: 20px 44px 24px; border-radius: 999px;
           box-shadow: 0 14px 34px rgba(0,0,0,.45); }
-  .venue { position: absolute; left: 0; right: 0; top: 1600px; text-align: center; color: #fff;
+  .venue { position: absolute; left: 0; right: 0; top: 1620px; text-align: center; color: #fff;
            font-size: 50px; text-shadow: 0 4px 16px rgba(0,0,0,.8); }
   .venue span { color: #ffd9a0; }
 </style>
@@ -41,11 +41,12 @@
 <div class="stage">
   <div class="bg"></div>
   <div class="photo"></div>
+  <div class="base"></div>
   <div class="shade"></div>
   <img class="logo" src="../assets/img/logo-pesta-ikan.png" alt="Pesta Ikan Segar Sungai Pahang">
-  <div class="kicker">DARI BENIH KE TUAI</div>
-  <div class="hook">7–8<span class="u">BULAN?</span></div>
-  <div class="sub">Rahsia sangkar ikan Pekan</div>
+  <div class="kicker">MENU IKAN SUNGAI PAHANG</div>
+  <div class="stamp">TEMPOYAK</div>
+  <div class="hook">TAKDE<br><em>TANDINGAN!</em></div>
   <div class="pill">25 – 27 DIS 2026</div>
   <div class="venue">DI <span>BANGLO289</span>, KL</div>
 </div>
