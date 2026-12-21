@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<title>Thumbnail: Teaser Pesta Ikan Segar Sungai Pahang</title>
+<style>
+  @font-face { font-family: 'Archivo Black'; src: url(74d26c651ee9.woff2) format('woff2'); }
+  @font-face { font-family: 'Archivo Black'; src: url(95892f445788.woff2) format('woff2'); }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1414; }
+  .stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; font-family: 'Archivo Black', sans-serif; }
+  /* the fish haul behind the title */
+  .bg { position: absolute; left: 0; top: 0; width: 1080px; height: 1060px;
+        background: url(fish.jpg) 30% 45% / 2000px auto; filter: brightness(.5) saturate(1.05); }
+  .photo { position: absolute; left: -388px; top: 820px; width: 1958px; height: 1101px;
+           background: url(frame.jpg) center / cover;
+           -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 230px);
+                   mask-image: linear-gradient(to bottom, transparent 0, #000 230px); }
+  .shade { position: absolute; inset: 0;
+           background: linear-gradient(to bottom, rgba(8,14,14,.55) 0%, rgba(8,14,14,.1) 40%, rgba(0,0,0,0) 56%, rgba(0,0,0,0) 70%, rgba(8,10,10,.85) 100%); }
+  .logo { position: absolute; left: 50%; top: 90px; width: 400px; transform: translateX(-50%) rotate(-3deg);
+          filter: drop-shadow(0 10px 22px rgba(0,0,0,.5)); }
+  .kicker { position: absolute; left: 0; right: 0; top: 350px; text-align: center; color: #ffd9a0;
+            font-size: 42px; letter-spacing: 3px; text-shadow: 0 4px 14px rgba(0,0,0,.6); }
+  .hook { position: absolute; left: 0; right: 0; top: 420px; text-align: center; color: #fff;
+          font-size: 132px; line-height: .95; white-space: nowrap; text-shadow: 0 8px 0 #b8322a, 0 18px 40px rgba(0,0,0,.55); }
+  .hook em { font-style: normal; color: #ffd9a0; font-size: 104px; }
+  .chips { position: absolute; left: 0; right: 0; top: 700px; text-align: center; }
+  .chips span { display: inline-block; margin: 0 6px; background: #2e5b44; color: #f4dfc0; font-size: 38px;
+                padding: 10px 24px 14px; border-radius: 999px; box-shadow: 0 8px 20px rgba(0,0,0,.35); }
+  .pill { position: absolute; left: 50%; transform: translateX(-50%); top: 1500px; white-space: nowrap;
+          background: #b8322a; color: #fff; font-size: 62px; padding: 20px 46px 24px; border-radius: 999px;
+          box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+  .venue { position: absolute; left: 0; right: 0; top: 1625px; text-align: center; color: #fff;
+           font-size: 50px; text-shadow: 0 4px 16px rgba(0,0,0,.85); }
+  .venue span { color: #ffd9a0; }
+</style>
+</head>
+<body>
+<div class="stage">
+  <div class="bg"></div>
+  <div class="photo"></div>
+  <div class="shade"></div>
+  <img class="logo" src="../assets/img/logo-pesta-ikan.png" alt="Pesta Ikan Segar Sungai Pahang">
+  <div class="kicker">DARI SANGKAR SUNGAI PAHANG</div>
+  <div class="hook">IKAN SUNGAI<br><em>TURUN KE KL!</em></div>
+  <div class="chips"><span>Jelawat</span><span>Patin</span><span>Baung</span><span>Lampam</span></div>
+  <div class="pill">25 – 27 DIS 2026</div>
+  <div class="venue">DI <span>BANGLO289</span>, KL</div>
+</div>
+</body>
+</html>
