@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ms">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #0d1414; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden;
+              --red: #a3201f; --green: #2e5b44; --paper: #fbf1e1; --hi: #ffd9a0; --orange: #fd9400; }
+      /* blurred copy of the same footage fills the space above and below the frame */
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      #shade { position: absolute; inset: 0; z-index: 1;
+               background: linear-gradient(to bottom, rgba(6,12,12,.55) 0%, rgba(6,12,12,.25) 22%, rgba(6,12,12,.25) 72%, rgba(6,12,12,.7) 100%); }
+      /* the teaser itself: 16:9 frame cropped to x 377–1543 of 1920 (keeps every title), 1080×1000 */
+      #win { position: absolute; left: 0; top: 330px; width: 1080px; height: 1000px; overflow: hidden; z-index: 2;
+             box-shadow: 0 24px 60px rgba(0,0,0,.45); }
+      #main { position: absolute; left: -349px; top: 0; width: 1778px; height: 1000px; }
+      #logo { position: absolute; left: 50%; top: 52px; width: 400px; margin-left: -200px; z-index: 3;
+              filter: drop-shadow(0 10px 24px rgba(0,0,0,.5)); }
+      /* new date title, drawn where "BERMULA 1 DISEMBER" was (source y ≈ 540 → 330 + 540×0.926) */
+      #newdate { position: absolute; left: 0; right: 0; top: 792px; z-index: 4; text-align: center;
+                 font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 70px; letter-spacing: .035em;
+                 color: #fff; white-space: nowrap; text-shadow: 0 2px 14px rgba(0,0,0,.25); }
+      #newdate .ch { display: inline-block; }
+      /* subtitles for the voice-over, under the frame */
+      .cap { position: absolute; left: 90px; right: 90px; top: 1372px; z-index: 4; text-align: center; }
+      .capbox { display: inline-block; padding: 12px 26px 14px; border-radius: 16px; background: rgba(0,0,0,.42);
+                font-family: 'Archivo Black', sans-serif; font-size: 52px; line-height: 1.14; color: #fff;
+                text-shadow: 0 3px 0 rgba(0,0,0,.55); }
+      .capbox em { font-style: normal; color: var(--hi); }
+      /* event block once the voice-over ends */
+      #event { position: absolute; left: 0; right: 0; top: 1376px; z-index: 4; text-align: center; }
+      #event .pill { display: inline-block; background: var(--red); color: #fff; font-family: 'Archivo Black', sans-serif;
+                     font-size: 60px; padding: 16px 44px 20px; border-radius: 999px; box-shadow: 0 14px 34px rgba(0,0,0,.45); }
+      #event .venue { margin-top: 26px; font-family: 'Archivo Black', sans-serif; font-size: 40px; color: #fff;
+                      text-shadow: 0 4px 16px rgba(0,0,0,.8); }
+      #event .venue span { color: var(--hi); }
+    </style>
+  </head>
+  <body>
+    <!-- Teaser Pesta Ikan v5 reframed to 9:16. "BERMULA 1 DISEMBER" was removed from the footage
+         (tools/cleanplate.py) and replaced by the event dates 25–27 Disember 2026. -->
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.04" data-width="1080" data-height="1920">
+      <video id="bg" class="clip" src="assets/footage/teaser_bg.mp4" data-start="0" data-duration="34.04" data-media-start="0" data-track-index="0" muted playsinline
+             data-color-grading='{"adjust":{"exposure":-0.25,"saturation":-0.1},"effects":{"blur":0.9}}'></video>
+      <div id="shade" class="clip" data-start="0" data-duration="34.04" data-track-index="1"></div>
+      <div id="win">
+        <video id="main" class="clip" src="assets/footage/teaser.mp4" data-start="0" data-duration="34.04" data-media-start="0" data-track-index="3" data-has-audio="true" data-volume="0.8" playsinline></video>
+      </div>
+      <img id="logo" class="clip" src="assets/img/logo-pesta-ikan.png" alt="Pesta Ikan Segar Sungai Pahang" data-start="0" data-duration="34.04" data-track-index="4">
+
+      <div id="newdate" class="clip" data-start="24.74" data-duration="1.92" data-track-index="5"></div>
+
+      <div id="cap1" class="clip cap" data-start="0.00" data-duration="2.40" data-track-index="6"><div class="capbox">Pelbagai jenis <em>ikan sungai</em> kami bawakan</div></div>
+      <div id="cap2" class="clip cap" data-start="2.40" data-duration="3.52" data-track-index="6"><div class="capbox">Menu masakan juga pastinya <em>lebih menarik</em></div></div>
+      <div id="cap3" class="clip cap" data-start="6.80" data-duration="2.36" data-track-index="6"><div class="capbox">Ikan <em>jelawat</em>, ikan <em>patin buah</em></div></div>
+      <div id="cap4" class="clip cap" data-start="9.16" data-duration="2.24" data-track-index="6"><div class="capbox">Ikan <em>patin sangkar</em>, <em>baung</em></div></div>
+      <div id="cap5" class="clip cap" data-start="11.40" data-duration="0.90" data-track-index="6"><div class="capbox">Ikan <em>lampam</em></div></div>
+      <div id="cap6" class="clip cap" data-start="12.30" data-duration="2.50" data-track-index="6"><div class="capbox">Dan banyak lagi kami bawakan</div></div>
+      <div id="cap7" class="clip cap" data-start="14.80" data-duration="3.72" data-track-index="6"><div class="capbox">Semuanya di <em>Pesta Ikan Sungai Pahang</em></div></div>
+      <div id="cap8" class="clip cap" data-start="18.52" data-duration="2.30" data-track-index="6"><div class="capbox"><em>Banglo289</em></div></div>
+
+      <div id="event" class="clip" data-start="21.00" data-duration="13.04" data-track-index="7">
+        <div class="pill">25 – 27 DIS 2026</div>
+        <div class="venue"><span>Banglo289</span>, Jalan Raja Chulan, KL</div>
+      </div>
+    </div>
+    <script>
+      (function () {
+        var nd = document.getElementById("newdate");
+        "25 – 27 DISEMBER 2026".split("").forEach(function (c) {
+          var s = document.createElement("span"); s.className = "ch"; s.textContent = c === " " ? "\u00a0" : c; nd.appendChild(s);
+        });
+        window.__timelines = window.__timelines || {};
+        var tl = gsap.timeline({ paused: true });
+        window.__timelines["main"] = tl;
+
+        // subtitles pop in
+        document.querySelectorAll(".cap").forEach(function (el) {
+          var t = parseFloat(el.dataset.start);
+          tl.fromTo(el.firstElementChild, { y: 18, opacity: 0, scale: .96 }, { y: 0, opacity: 1, scale: 1, duration: .22, ease: "power2.out" }, t);
+        });
+
+        // new date: letters rise in like the original title, then streak out as the orange wipe arrives
+        var chars = nd.querySelectorAll(".ch");
+        tl.fromTo(chars, { y: 36, opacity: 0 }, { y: 0, opacity: 1, duration: .28, ease: "power3.out", stagger: .018 }, 24.76);
+        tl.to(nd, { x: 70, scaleX: 1.25, opacity: 0, filter: "blur(10px)", duration: .16, ease: "power2.in" }, 26.46);
+
+        // event block once the voice-over is done
+        var ev = document.getElementById("event");
+        tl.fromTo(ev.querySelector(".pill"), { y: 40, opacity: 0, scale: .9 }, { y: 0, opacity: 1, scale: 1, duration: .45, ease: "back.out(1.8)" }, 21.05);
+        tl.fromTo(ev.querySelector(".venue"), { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: .4, ease: "power2.out" }, 21.25);
+
+        // gentle float on the logo
+        tl.fromTo("#logo", { rotation: -3, y: -10, opacity: 0 }, { rotation: -3, y: 0, opacity: 1, duration: .5, ease: "power2.out" }, 0);
+        tl.to("#logo", { y: -8, duration: 16.7, ease: "sine.inOut", yoyo: true, repeat: 1 }, 0.5);
+        tl.set({}, {}, 34.04);
+      })();
+    </script>
+  </body>
+</html>
