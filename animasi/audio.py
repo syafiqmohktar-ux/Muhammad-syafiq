@@ -1,5 +1,6 @@
 # Muzik latar + kesan bunyi, disintesis sepenuhnya (tiada rakaman luar). python3 audio.py keluar.wav
-import numpy as np, sys, wave
+import numpy as np, sys, wave, json, os
+DIR=os.path.dirname(os.path.abspath(__file__))
 SR=44100; N=60*SR; L=np.zeros(N+SR*4); Rr=np.zeros(N+SR*4); rng=np.random.default_rng(3)
 def add(t,x,v=1,pan=0):
     i=int(t*SR); L[i:i+len(x)]+=x*v*(1-max(0,pan)); Rr[i:i+len(x)]+=x*v*(1+min(0,pan))
@@ -45,7 +46,6 @@ for j,m in enumerate((72,76,79,84)): add(34+j*.09,marimba(m,1.2),.28)
 bt=tm(.07);beep=np.sin(2*np.pi*1050*bt)*np.sin(np.pi*bt/.07)
 x=34.6
 while x<51.9: add(x,beep,.075 if x<48 else .1); x+=.5 if x<48 else .25
-for x in (14,16.8,20,51.6,53.9): t=tm(.12);add(x,np.sin(2*np.pi*(420*t+1800*t*t))*np.sin(np.pi*t/.12),.16)
 def step(v): t=tm(.08);return (noise(.08,200,1400)*np.exp(-55*t)+.5*np.sin(2*np.pi*95*t)*np.exp(-45*t))*v
 for x in np.arange(9.8,13,.34): add(x,step(1),.15,-.3)
 for x in np.arange(23.8,25.5,.3): add(x,step(1),.13,-.2)
@@ -53,7 +53,16 @@ for j,x in enumerate(np.arange(39.3,50,.44)): add(x,step(1),.16,-.4+.8*(x-39)/11
 for x in np.arange(39.5,50,.64): t=tm(.05);add(x,np.sin(2*np.pi*620*t)*np.exp(-110*t),.12,-.4+.8*(x-39)/11)  # tongkat
 for j,m in enumerate((84,88,91,96)): add(51.8+j*.1,marimba(m,1),.12,.2)
 for j,m in enumerate((72,76,79,84,88,91)): add(56.7+j*.07,marimba(m,1.2),.16)
-out=np.stack([music[0]*.95+L,music[1]*.95+Rr],1)[:N]
+# --- suara watak; muzik dan kesan bunyi diperlahankan semasa dialog ---
+V=np.zeros(N)
+for k,t0 in json.load(open(os.path.join(DIR,'suara/masa.json'))).items():
+    with wave.open(os.path.join(DIR,f'suara/{k}.wav')) as r: y=np.frombuffer(r.readframes(-1),'<i2')/32768
+    y=y/np.sqrt((y[abs(y)>.05]**2).mean())*.2; i=int(t0*SR); V[i:i+len(y)]+=y[:N-i]
+gate=(np.abs(V)>.004).astype(float); w=int(.45*SR); cs=np.cumsum(np.pad(gate,(w,w))); duck=np.clip((cs[2*w:]-cs[:-2*w])/w*2.5,0,1)[:N]
+k=int(.12*SR); duck=np.convolve(duck[::10],np.ones(k//10)/(k//10),'same').repeat(10)[:N]
+bed=np.stack([music[0]*.95+L,music[1]*.95+Rr],1)[:N]; bed*=.33/np.percentile(np.abs(bed),99.5)
+out=bed*(1-.68*duck)[:,None]+V[:,None]*1.25
+if len(sys.argv)>2: print('nisbah suara:latar (dB) semasa dialog',round(20*np.log10((V[gate>0]*1.25).std()/(bed*(1-.68*duck)[:,None])[gate>0].std()),1))
 T=tm(60);out*=np.minimum(1,np.minimum(T/.3,(60-T)/.9))[:,None]
-out=np.tanh(out/np.abs(out).max()*1.3)*.85
+out=np.tanh(out*1.5)*.88
 w=wave.open(sys.argv[1],'wb');w.setnchannels(2);w.setsampwidth(2);w.setframerate(SR);w.writeframes((out*32767).astype('<i2').tobytes())
